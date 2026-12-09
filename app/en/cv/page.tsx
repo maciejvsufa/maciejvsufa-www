@@ -24,7 +24,7 @@ export default function CvEn() {
       <main id="main" className="page pad-x mx-auto max-w-[760px] pb-20 pt-[160px]">
         <h1 className="font-display text-[clamp(32px,5vw,52px)] font-bold uppercase text-text">CV</h1>
         <p className="mt-4 text-[18px] leading-[1.6] text-text2">
-          Content creator and author. 17 years on camera; today short-form video from script to data-driven takeaways.
+          Social media and content creator. I run social media from strategy to results, with AI. 17 years on camera.
         </p>
         <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
           <a className="lnk" href="/cv/Maciej_Sufa_CV_EN.pdf">CV in English (PDF)</a>

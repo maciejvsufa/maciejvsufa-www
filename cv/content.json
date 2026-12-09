@@ -10,14 +10,15 @@
       "certificate": "Certyfikat",
       "address": "Adres",
       "remote": "Etat lub B2B · zdalnie PL / EU",
-      "cooperation": "Własna działalność gospodarcza — mogę pracować na B2B",
+      "cooperation": "",
       "social": "Social media",
-      "rodo": "Zgoda RODO"
+      "rodo": "Zgoda RODO",
+      "highlights": "W liczbach"
     },
     "header": {
       "name": "Maciej Sufa",
-      "title": "Content Creator · Autor · Video & AI",
-      "phone": "+48 504 003 019",
+      "title": "Social Media & Content Creator + AI",
+      "phone": "+48 504 003 019",
       "email": "sufamaciej@gmail.com",
       "website": "maciejvsufa.pl",
       "websiteUrl": "https://maciejvsufa.pl",
@@ -25,79 +26,87 @@
       "githubUrl": "https://github.com/maciejvsufa",
       "address": "Łódź · zdalnie PL / UE",
       "social": [
-        { "name": "TikTok", "handle": "@maciejvsufa", "url": "https://www.tiktok.com/@maciejvsufa" },
-        { "name": "Instagram", "handle": "@maciejvsufa", "url": "https://www.instagram.com/maciejvsufa/" },
-        { "name": "YouTube", "handle": "@maciejvsufa", "url": "https://www.youtube.com/@MaciejVSufa" },
-        { "name": "Facebook", "handle": "@maciejvsufa", "url": "https://www.facebook.com/maciejvsufa" },
-        { "name": "LinkedIn", "handle": "maciej-sufa", "url": "https://www.linkedin.com/in/maciej-sufa" }
+        {
+          "name": "TikTok",
+          "handle": "@maciejvsufa",
+          "url": "https://www.tiktok.com/@maciejvsufa"
+        },
+        {
+          "name": "Instagram",
+          "handle": "@maciejvsufa",
+          "url": "https://www.instagram.com/maciejvsufa/"
+        },
+        {
+          "name": "YouTube",
+          "handle": "@maciejvsufa",
+          "url": "https://www.youtube.com/@MaciejVSufa"
+        },
+        {
+          "name": "Facebook",
+          "handle": "@maciejvsufa",
+          "url": "https://www.facebook.com/maciejvsufa"
+        },
+        {
+          "name": "LinkedIn",
+          "handle": "maciej-sufa",
+          "url": "https://www.linkedin.com/in/maciej-sufa"
+        }
       ]
     },
-    "summary": "Robię krótkie wideo od pomysłu po wnioski z liczb: scenariusz, nagranie, montaż w DaVinci Resolve, publikacja i analiza. Od 17 lat pracuję przed kamerą, m.in. w głównej roli w serialu „Gliniarze” (Polsat). Od ok. 2 lat pracuję z AI przy produkcji treści. Wiem, jak zrobić hook, który niesie rolkę na 4 platformach: 580 926 wyświetleń jednej rolki z 18.11.2026 w 7 dni (w 5 dni, do 23.11, było 518 258; w dwa dni, do 20.11, było 402 566). Metricool, stan na 25.11.2026. Piszę książki, prowadzę firmę LEV i mam udziały w Tercet Labs. Szukam etatu albo współpracy B2B, zdalnie w Polsce i UE.",
+    "summary": "Prowadzę social media od strategii po wyniki: planuję treści, nagrywam we własnym studiu, montuję, robię zdjęcia i grafiki, piszę teksty i prowadzę społeczność. AI znam też od strony technicznej: z Cursorem i Claude buduję strony w Next.js i automatyzacje w Pythonie, współtworzę też Asistela, asystenta głosowego AI. Szukam etatu albo B2B, zdalnie w Polsce i UE.",
     "skills": [
       {
         "group": "Content",
         "items": [
-          "Scenariusze · storyboard · redakcja PL",
-          "Występowanie przed kamerą"
+          "Scenariusze i storyboard",
+          "Występowanie przed kamerą",
+          "Fotografia · copywriting",
+          "Społeczność · kalendarz treści"
         ]
       },
       {
         "group": "Montaż i grafika",
         "items": [
           "DaVinci Resolve Studio",
-          "CapCut (desktop i Pro)",
-          "Canva Pro",
-          "Edits (Instagram)"
+          "CapCut · Canva Pro · Edits"
         ]
       },
       {
-        "group": "Wideo i grafika z AI",
+        "group": "AI i automatyzacje",
         "items": [
-          "GPT-Image",
-          "Midjourney (grafiki do projektów)"
-        ]
-      },
-      {
-        "group": "Przerabianie długiego na krótkie",
-        "items": [
-          "Clips Kitty — własne narzędzie do automatycznego cięcia długich nagrań na klipy (Whisper + model językowy)"
+          "Claude · Grok",
+          "GPT-Image · Midjourney",
+          "Clips Kitty (własne narzędzie)",
+          "Python · ffmpeg"
         ]
       },
       {
         "group": "Publikacja i analityka",
         "items": [
-          "Metricool (planowanie i statystyki)",
+          "Metricool",
           "Meta Business Suite",
           "Arkusze Google"
         ]
       },
       {
-        "group": "Asystenci AI w pracy",
-        "items": [
-          "Claude (scenariusze, research, agenci)",
-          "Grok"
-        ]
-      },
-      {
         "group": "Własny sprzęt",
         "items": [
-          "Canon EOS R6 II · gimbal DJI RS 4",
-          "DJI Pocket 3 · DJI Mic 3 · Samsung S24",
-          "Focusrite Scarlett · laptop z RTX 5080",
-          "oświetlenie studyjne"
+          "Canon EOS R6 II · DJI RS 4",
+          "DJI Pocket 3 · Mic 3 · S24",
+          "Oświetlenie studyjne"
         ]
       },
       {
         "group": "Technika",
         "items": [
-          "Python · ffmpeg · Next.js · Cursor"
+          "Next.js · Cursor"
         ]
       },
       {
         "group": "Języki",
         "items": [
           "Polski — ojczysty",
-          "Angielski — B1/B2 (biegle dokumentacja techniczna, komunikatywnie w mowie)"
+          "Angielski — B1/B2"
         ]
       }
     ],
@@ -106,73 +115,80 @@
         "period": "2025 – obecnie",
         "role": "Twórca treści",
         "company": "Marka osobista @maciejvsufa",
-        "context": "Instagram, Facebook, YouTube Shorts, TikTok, LinkedIn — cały cykl od pomysłu po statystyki",
+        "context": "Instagram, Facebook, YouTube, TikTok",
         "bullets": [
-          "Każda rolka od początku do końca: scenariusz, wystąpienie, montaż w DaVinci Resolve, publikacja i testy tematów",
-          "Wiem, jak zrobić hook, który niesie rolkę na 4 platformach: 580 926 wyświetleń w 7 dni z jednej rolki z 18.11.2026 (FB 324 722, YT 165 528, TikTok 75 864, IG 14 812); w 5 dni, do 23.11, było 518 258; w dwa dni, do 20.11, było 402 566. Na świeżych kontach YouTube i TikTok (pierwsze materiały 22.10.2026) ta sama rolka: 241 392 wyświetleń, 609 komentarzy, 1 124 udostępnień. W 14 dni (12–25.11) obserwujący na Facebooku: 4 489 → 5 169 (+680, ok. +15%). Rolka z 22.10.2026 na IG: 10 334 wyświetleń, 120 zapisów, 53 udostępnienia. Metricool, 25.11.2026.",
-          "Własny warsztat produkcji z agentami AI: scenariusze, kalendarz treści, analiza wyników (Claude, Python, ffmpeg)"
+          "Rolki i posty od pomysłu po publikację: scenariusz, nagranie, montaż, grafika i tekst",
+          "Kalendarz treści, rozmowy ze społecznością i analiza wyników w Metricool"
         ]
       },
       {
         "period": "12.2025 – obecnie",
         "role": "Właściciel",
-        "company": "Lev Maciej Sufa (LEV)",
+        "company": "LEV",
         "context": "Treści i strony www dla firm",
         "bullets": [
-          "Content od pomysłu po publikację: scenariusze, wideo, grafiki, kalendarz treści",
-          "Strony www: projekt i budowa w Next.js, m.in. maciejvsufa.pl"
+          "Content od pomysłu po publikację i strony w Next.js, m.in. maciejvsufa.pl"
         ]
       },
       {
         "period": "2026 – obecnie",
         "role": "Współudziałowiec",
-        "company": "Tercet Labs sp. z o.o.",
-        "context": "Spółka, która wdraża AI w firmach razem z ich zespołami (tercetlabs.pl)",
+        "company": "Tercet Labs",
+        "context": "Spółka, która wdraża AI w firmach (tercetlabs.pl)",
         "bullets": [
-          "Współtwórca Asistela (asistel.pl), asystenta głosowego AI do odbierania telefonów (Tercet Labs): produkt i komunikacja z klientem",
-          "PWA Asistel: notatki głosowe zamieniane na tekst — nagranie jednym dotknięciem, bez odrywania rąk od pracy"
+          "Współtworzę Asistela (asistel.pl), asystenta głosowego AI, który odbiera telefony: produkt i komunikacja z klientem"
         ]
       },
       {
         "period": "17 lat",
         "role": "Aktor",
         "company": "Film, telewizja, teatr",
-        "context": "Swoboda przed obiektywem i mikrofonem",
+        "context": "Swoboda przed kamerą i mikrofonem",
         "bullets": [
           "Główna rola: detektyw Robert Barcz w serialu „Gliniarze” (Polsat, 2016–2017)",
-          "„Kobiety mafii”, reż. Patryk Vega (2018); „Ojciec Mateusz”; „Barwy szczęścia”",
-          "Teatr Wielki – Opera Narodowa: „Moc przeznaczenia” (2023), „Ariadna na Naxos” (2025)",
-          "Teatr Kamienica (2009–2011)",
-          "24 role w filmie i telewizji (m.in. główna rola w »Gliniarzach«, Polsat), Opera Narodowa 2023 i 2025 — pełna lista: https://maciejvsufa.pl/aktorstwo"
+          "„Kobiety mafii” (reż. Patryk Vega), Opera Narodowa 2023 i 2025, łącznie 24 role w filmie i TV"
         ]
       }
     ],
     "projects": [
       {
-        "name": "Książki",
-        "desc": "„Obudzona” — dla kobiet, premiera 14.02.2027. „Zainstalowany” — dla mężczyzn."
-      },
-      {
-        "name": "maciejvsufa.pl",
+        "name": "Portfolio",
         "url": "https://maciejvsufa.pl/portfolio/",
-        "desc": "Osobista strona www i portfolio (Next.js, PL/EN). Lighthouse: 93/100/100/100 (pomiar 30.10.2026)"
+        "desc": "rolki, posty i zdjęcia w jednym miejscu: maciejvsufa.pl/portfolio"
       },
       {
-        "name": "Studio AI",
-        "desc": "Własny warsztat produkcji wideo: scenariusz → nagranie lub lektor → ilustracje → montaż (Python, ffmpeg, agenci Claude; ExoVault jako pamięć i tablica zadań)"
+        "name": "Książki",
+        "desc": "„Obudzona” (premiera 14.02.2027) i „Zainstalowany”"
       }
     ],
     "education": {
-      "line": "Warszawska Szkoła Filmowa (WSF) — aktorstwo (2008–2010), kształcenie wyższe",
-      "extra": "W trakcie: certyfikacja HubSpot Academy, Social Media Marketing."
+      "line": "Warszawska Szkoła Filmowa — aktorstwo (2008–2010)",
+      "extra": "W trakcie: HubSpot Academy, Social Media Marketing."
     },
     "certificate": {
       "name": "Wykorzystanie AI w rozwoju firmy",
-      "issuer": "Google, program Umiejętności Jutra AI · partner edukacyjny SGH",
-      "year": "19.03.2025",
-      "desc": "pięciotygodniowy program z egzaminem końcowym. Nr certyfikatu: 2c7fe85e-80bc-4ad4-b321-84903b1d0432"
+      "issuer": "Google, Umiejętności Jutra AI, partner SGH",
+      "year": "2025",
+      "desc": ""
     },
-    "rodo": "Wyrażam zgodę na przetwarzanie moich danych osobowych zawartych w CV w celu prowadzenia rekrutacji na stanowisko, na które aplikuję."
+    "rodo": "Wyrażam zgodę na przetwarzanie moich danych osobowych zawartych w CV w celu prowadzenia rekrutacji na stanowisko, na które aplikuję.",
+    "highlights": [
+      {
+        "big": "789 627",
+        "text": "wyświetleń jednej rolki na 4 platformach",
+        "note": "Metricool, stan na 9.12.2026"
+      },
+      {
+        "big": "+15%",
+        "text": "obserwujących na Facebooku w 14 dni",
+        "note": "12–25.11.2026: z 4 489 do 5 169"
+      },
+      {
+        "big": "17 lat",
+        "text": "przed kamerą",
+        "note": "m.in. główna rola w „Gliniarzach” (Polsat)"
+      }
+    ]
   },
   "en": {
     "lang": "en",
@@ -185,14 +201,15 @@
       "certificate": "Certificate",
       "address": "Address",
       "remote": "Employment or B2B · remote PL / EU",
-      "cooperation": "Registered sole proprietorship — B2B-ready",
+      "cooperation": "",
       "social": "Social media",
-      "rodo": "GDPR consent"
+      "rodo": "GDPR consent",
+      "highlights": "In numbers"
     },
     "header": {
       "name": "Maciej Sufa",
-      "title": "Content Creator · Author · Video & AI",
-      "phone": "+48 504 003 019",
+      "title": "Social Media & Content Creator + AI",
+      "phone": "+48 504 003 019",
       "email": "sufamaciej@gmail.com",
       "website": "maciejvsufa.pl",
       "websiteUrl": "https://maciejvsufa.pl",
@@ -200,78 +217,87 @@
       "githubUrl": "https://github.com/maciejvsufa",
       "address": "Łódź · remote PL / EU",
       "social": [
-        { "name": "TikTok", "handle": "@maciejvsufa", "url": "https://www.tiktok.com/@maciejvsufa" },
-        { "name": "Instagram", "handle": "@maciejvsufa", "url": "https://www.instagram.com/maciejvsufa/" },
-        { "name": "YouTube", "handle": "@maciejvsufa", "url": "https://www.youtube.com/@MaciejVSufa" },
-        { "name": "Facebook", "handle": "@maciejvsufa", "url": "https://www.facebook.com/maciejvsufa" },
-        { "name": "LinkedIn", "handle": "maciej-sufa", "url": "https://www.linkedin.com/in/maciej-sufa" }
+        {
+          "name": "TikTok",
+          "handle": "@maciejvsufa",
+          "url": "https://www.tiktok.com/@maciejvsufa"
+        },
+        {
+          "name": "Instagram",
+          "handle": "@maciejvsufa",
+          "url": "https://www.instagram.com/maciejvsufa/"
+        },
+        {
+          "name": "YouTube",
+          "handle": "@maciejvsufa",
+          "url": "https://www.youtube.com/@MaciejVSufa"
+        },
+        {
+          "name": "Facebook",
+          "handle": "@maciejvsufa",
+          "url": "https://www.facebook.com/maciejvsufa"
+        },
+        {
+          "name": "LinkedIn",
+          "handle": "maciej-sufa",
+          "url": "https://www.linkedin.com/in/maciej-sufa"
+        }
       ]
     },
-    "summary": "I make short-form video from idea to data-driven takeaways: script, shooting, editing in DaVinci Resolve, publishing and analysis. I have worked on camera for 17 years, including a lead role in the Polsat series “Gliniarze”. I have been using AI in content production for about 2 years. I know how to write a hook that carries a reel across 4 platforms: 580,926 views on one reel of 18.11.2026 in 7 days (518,258 in 5 days, as of 23.11; 402,566 in the first two days, as of 20.11). Metricool, as of 25.11.2026. I write books, run my company LEV and hold shares in Tercet Labs. I am looking for a full-time or B2B role, remote in Poland and the EU.",
+    "summary": "I run social media from strategy to results: I plan content, shoot in my own studio, edit, take photos, design graphics, write copy and manage the community. I also know AI from the technical side: with Cursor and Claude I build websites in Next.js and Python automations, and I co-created Asistel, an AI voice assistant. I am looking for a full-time or B2B role, remote in Poland and the EU.",
     "skills": [
       {
         "group": "Content",
         "items": [
-          "Scripts · storyboards · Polish copy editing",
-          "On-camera presence"
+          "Scripts and storyboards",
+          "On-camera presence",
+          "Photography · copywriting",
+          "Community · content calendar"
         ]
       },
       {
         "group": "Editing & design",
         "items": [
           "DaVinci Resolve Studio",
-          "CapCut (desktop and Pro)",
-          "Canva Pro",
-          "Edits (Instagram)"
+          "CapCut · Canva Pro · Edits"
         ]
       },
       {
-        "group": "AI video & graphics",
+        "group": "AI & automation",
         "items": [
-          "GPT-Image",
-          "Midjourney (project graphics)"
-        ]
-      },
-      {
-        "group": "Long-form to short-form",
-        "items": [
-          "Clips Kitty — my own tool that automatically cuts long recordings into clips (Whisper + a language model)"
+          "Claude · Grok",
+          "GPT-Image · Midjourney",
+          "Clips Kitty (my own tool)",
+          "Python · ffmpeg"
         ]
       },
       {
         "group": "Publishing & analytics",
         "items": [
-          "Metricool (scheduling and analytics)",
+          "Metricool",
           "Meta Business Suite",
           "Google Sheets"
         ]
       },
       {
-        "group": "AI assistants at work",
-        "items": [
-          "Claude (scripts, research, agents)",
-          "Grok"
-        ]
-      },
-      {
         "group": "Own gear",
         "items": [
-          "Canon EOS R6 II · DJI RS 4 gimbal",
-          "DJI Pocket 3 · DJI Mic 3 · Samsung S24",
-          "Scarlett · RTX 5080 · studio lights"
+          "Canon EOS R6 II · DJI RS 4",
+          "DJI Pocket 3 · Mic 3 · S24",
+          "Studio lights"
         ]
       },
       {
         "group": "Tech",
         "items": [
-          "Python · ffmpeg · Next.js · Cursor"
+          "Next.js · Cursor"
         ]
       },
       {
         "group": "Languages",
         "items": [
           "Polish — native",
-          "English — B1/B2 (fluent with technical documentation, conversational spoken)"
+          "English — B1/B2"
         ]
       }
     ],
@@ -280,72 +306,79 @@
         "period": "2025 – present",
         "role": "Content Creator",
         "company": "Personal brand @maciejvsufa",
-        "context": "Instagram, Facebook, YouTube Shorts, TikTok, LinkedIn — the full cycle from idea to analytics",
+        "context": "Instagram, Facebook, YouTube, TikTok",
         "bullets": [
-          "Every reel end to end: script, on-camera, editing in DaVinci Resolve, publishing and topic testing",
-          "I know how to write a hook that carries a reel across 4 platforms: 580,926 views in 7 days from one reel of 18.11.2026 (FB 324,722, YouTube 165,528, TikTok 75,864, Instagram 14,812); 518,258 in 5 days, as of 23.11; 402,566 in the first two days, as of 20.11. On then-new YouTube and TikTok accounts (first videos 22.10.2026) the same reel: 241,392 views, 609 comments, 1,124 shares. In 14 days (12–25.11) Facebook followers grew from 4,489 to 5,169 (+680, about +15%). Instagram reel of 22.10.2026: 10,334 views, 120 saves, 53 shares. Metricool, 25.11.2026.",
-          "My own production workflow with AI agents: scripts, content calendar, results analysis (Claude, Python, ffmpeg)"
+          "Reels and posts from idea to publishing: script, shoot, edit, graphics and copy",
+          "Content calendar, community conversations and results analysis in Metricool"
         ]
       },
       {
         "period": "12.2025 – present",
         "role": "Owner",
-        "company": "Lev Maciej Sufa (LEV)",
+        "company": "LEV",
         "context": "Content and websites for companies",
         "bullets": [
-          "Content from idea to publication: scripts, video, graphics, content calendar",
-          "Websites designed and built in Next.js, incl. maciejvsufa.pl"
+          "Content from idea to publishing, and websites in Next.js, incl. maciejvsufa.pl"
         ]
       },
       {
         "period": "2026 – present",
         "role": "Shareholder",
-        "company": "Tercet Labs sp. z o.o.",
-        "context": "A company that brings AI into businesses together with their teams (tercetlabs.pl)",
+        "company": "Tercet Labs",
+        "context": "A company that brings AI into businesses (tercetlabs.pl)",
         "bullets": [
-          "Co-creator of Asistel (asistel.pl), an AI phone answering product by Tercet Labs: product and client communication",
-          "Asistel PWA: voice notes turned into text — one tap to record, without taking your hands off the work"
+          "Co-creator of Asistel (asistel.pl), an AI voice assistant that answers phone calls: product and client communication"
         ]
       },
       {
         "period": "17 years",
         "role": "Actor",
         "company": "Film, television, theatre",
-        "context": "At ease in front of the lens and the microphone",
+        "context": "At ease in front of the camera and the microphone",
         "bullets": [
           "Lead role: detective Robert Barcz in the series “Gliniarze” (Polsat, 2016–2017)",
-          "“Kobiety mafii”, dir. Patryk Vega (2018); “Ojciec Mateusz”; “Barwy szczęścia”",
-          "Polish National Opera – Teatr Wielki: “La forza del destino” (2023), “Ariadne auf Naxos” (2025)",
-          "Teatr Kamienica (2009–2011)",
-          "24 film and TV credits (incl. the lead role in “Gliniarze”, Polsat), Polish National Opera 2023 and 2025 — full list: https://maciejvsufa.pl/aktorstwo"
+          "“Kobiety mafii” (dir. Patryk Vega), Polish National Opera 2023 and 2025, 24 film and TV credits in total"
         ]
       }
     ],
     "projects": [
       {
-        "name": "Books",
-        "desc": "“Obudzona” — for women, out 14.02.2027. “Zainstalowany” — for men."
-      },
-      {
-        "name": "maciejvsufa.pl",
+        "name": "Portfolio",
         "url": "https://maciejvsufa.pl/en/portfolio/",
-        "desc": "Personal website and portfolio (Next.js, PL/EN). Lighthouse: 93/100/100/100 (measured 30.10.2026)"
+        "desc": "reels, posts and photos in one place: maciejvsufa.pl/en/portfolio"
       },
       {
-        "name": "Studio AI",
-        "desc": "My own video production workflow: script → recording or voiceover → illustrations → editing (Python, ffmpeg, Claude agents; ExoVault as memory and task board)"
+        "name": "Books",
+        "desc": "“Obudzona” (out 14.02.2027) and “Zainstalowany”"
       }
     ],
     "education": {
-      "line": "Warsaw Film School (WSF) — acting (2008–2010), higher education",
-      "extra": "In progress: HubSpot Academy Social Media Marketing Certification."
+      "line": "Warsaw Film School — acting (2008–2010)",
+      "extra": "In progress: HubSpot Academy, Social Media Marketing."
     },
     "certificate": {
       "name": "Using AI in Business Development",
-      "issuer": "Google, AI Skills for Tomorrow programme · education partner SGH (Warsaw School of Economics)",
-      "year": "19.03.2025",
-      "desc": "five-week programme with a final exam. Certificate no.: 2c7fe85e-80bc-4ad4-b321-84903b1d0432"
+      "issuer": "Google, AI Skills for Tomorrow, with SGH Warsaw School of Economics",
+      "year": "2025",
+      "desc": ""
     },
-    "rodo": "I consent to the processing of my personal data contained in this CV for the purpose of the recruitment process for the position I am applying for."
+    "rodo": "I consent to the processing of my personal data contained in this CV for the purpose of the recruitment process for the position I am applying for.",
+    "highlights": [
+      {
+        "big": "789,627",
+        "text": "views of one reel across 4 platforms",
+        "note": "Metricool, as of 9.12.2026"
+      },
+      {
+        "big": "+15%",
+        "text": "Facebook followers in 14 days",
+        "note": "12–25.11.2026: from 4,489 to 5,169"
+      },
+      {
+        "big": "17 years",
+        "text": "on camera",
+        "note": "incl. the lead role in “Gliniarze” (Polsat)"
+      }
+    ]
   }
 }

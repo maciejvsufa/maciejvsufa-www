@@ -111,7 +111,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "var d=document.documentElement;d.classList.add('story-on');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('story-still')",
+              // portfolio ma własny układ: bez trybu scen i bez przyciągania przewijania
+              "var d=document.documentElement;if(!/\\/portfolio\\/?$/.test(location.pathname)){d.classList.add('story-on');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('story-still')}",
           }}
         />
         <link rel="preload" as="image" href="/photos/hero-maciej-900.webp" type="image/webp" media="(max-width: 809px)" fetchPriority="high" />

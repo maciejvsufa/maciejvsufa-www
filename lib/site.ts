@@ -1,13 +1,13 @@
 /** Stałe witryny — jedno miejsce na URL, kontakt, social. */
 export const site = {
   name: "Maciej V. Sufa",
-  title: "Maciej V. Sufa — content creator i autor",
+  title: "Maciej V. Sufa — social media i content creator",
   description:
-    "Content creator i autor. Krótkie wideo od scenariusza po wyniki — m.in. 581 tys. wyświetleń jednej rolki w 7 dni. 17 lat przed kamerą. Szukam etatu albo B2B, zdalnie w PL i UE.",
+    "Social media i content creator. Prowadzę social media od strategii po wyniki, z pomocą AI — m.in. 790 tys. wyświetleń jednej rolki. 17 lat przed kamerą. Szukam etatu albo B2B, zdalnie w PL i UE.",
   descriptionEn:
-    "Content creator and author. Short-form video from script to results — including 581k views on one reel in 7 days. 17 years on camera. Open to a full-time or B2B role, remote in Poland and the EU.",
+    "Social media and content creator. I run social media from strategy to results, with AI — including 790k views on one reel. 17 years on camera. Open to a full-time or B2B role, remote in Poland and the EU.",
   url: "https://maciejvsufa.pl",
-  jobTitle: "Content Creator, aktor, właściciel firmy LEV",
+  jobTitle: "Social Media & Content Creator, aktor, właściciel firmy LEV",
   email: "sufamaciej@gmail.com",
   location: "Polska",
   /** Dane firmy do stopki i polityki (CEIDG). Bez adresu ulicy — decyzja Macieja 15.11.2026. */

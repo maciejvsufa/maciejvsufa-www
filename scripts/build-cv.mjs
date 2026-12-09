@@ -155,6 +155,10 @@ function buildHtml(locale) {
         <p class="summary">${esc(d.summary)}</p>
       </div>
 
+      ${d.highlights ? `<div class="highlights" aria-label="${esc(labels.highlights)}">
+        ${d.highlights.map((h) => `<div class="hl"><p class="hl-big">${esc(h.big)}</p><p class="hl-text">${esc(h.text)}</p><p class="hl-note">${esc(h.note)}</p></div>`).join("")}
+      </div>` : ""}
+
       <div class="section">
         <h2 class="section-title">${esc(labels.experience)}</h2>
         ${renderJobs(d.experience)}
@@ -169,7 +173,7 @@ function buildHtml(locale) {
         <h2 class="section-title">${esc(labels.education)} · ${esc(labels.certificate)}</h2>
         <p class="edu-line">${esc(education.line)}</p>
         <p class="cert-name main-cert">${esc(certificate.name)} (${esc(certificate.year)})</p>
-        <p class="cert-issuer main-cert">${esc(certificate.issuer)} — ${esc(certificate.desc)}</p>
+        <p class="cert-issuer main-cert">${esc(certificate.issuer)}${certificate.desc ? ` — ${esc(certificate.desc)}` : ""}</p>
         ${education.extra ? `<p class="edu-extra">${esc(education.extra)}</p>` : ""}
       </div>
       ${d.rodo ? `<p class="rodo">${esc(d.rodo)}</p>` : ""}
@@ -316,6 +320,17 @@ async function buildDocx(locale, outPath) {
   const mainChildren = [
     heading(labels.profile),
     bodyText(d.summary),
+    ...(d.highlights || []).map(
+      (h) =>
+        new Paragraph({
+          spacing: { after: 40 },
+          children: [
+            new TextRun({ text: `${h.big} `, bold: true, size: 26 }),
+            new TextRun({ text: h.text, size: 20 }),
+            new TextRun({ text: ` · ${h.note}`, size: 17, color: "6B6558" }),
+          ],
+        })
+    ),
     heading(labels.experience),
     ...d.experience.flatMap((job) => [
       new Paragraph({
@@ -344,7 +359,7 @@ async function buildDocx(locale, outPath) {
       spacing: { before: 80, after: 40 },
       children: [new TextRun({ text: `${certificate.name} (${certificate.year})`, bold: true, size: 20 })],
     }),
-    bodyText(`${certificate.issuer} — ${certificate.desc}`, { color: "6B6558", size: 18 }),
+    bodyText(`${certificate.issuer}${certificate.desc ? ` — ${certificate.desc}` : ""}`, { color: "6B6558", size: 18 }),
     ...(education.extra ? [bodyText(education.extra, { size: 19 })] : []),
     ...(d.rodo ? [bodyText(d.rodo, { color: "8A8578", size: 15, italics: true })] : []),
   ];
