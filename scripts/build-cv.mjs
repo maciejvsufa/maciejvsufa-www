@@ -25,6 +25,7 @@ import {
   ExternalHyperlink,
   UnderlineType,
 } from "docx";
+import { esc } from "./cv-shared.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -41,14 +42,6 @@ const photoBuffer = await sharp(photoSrcPath)
   .jpeg({ quality: 82, mozjpeg: true })
   .toBuffer();
 const photoDataUrl = `data:image/jpeg;base64,${photoBuffer.toString("base64")}`;
-
-function esc(s) {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function renderSkills(skills) {
   return skills

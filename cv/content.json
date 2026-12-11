@@ -185,7 +185,209 @@
         "text": "przed kamerą",
         "note": "m.in. główna rola w „Gliniarzach” (Polsat)"
       }
-    ]
+    ],
+    "ats": {
+      "title": "Specjalista ds. social media · Content Creator · AI",
+      "labels": {
+        "contact": "Kontakt",
+        "summary": "Podsumowanie zawodowe",
+        "skills": "Kluczowe kompetencje",
+        "experience": "Doświadczenie zawodowe",
+        "projects": "Projekty",
+        "education": "Wykształcenie i certyfikaty",
+        "tools": "Narzędzia",
+        "languages": "Języki",
+        "phone": "Telefon",
+        "email": "E-mail",
+        "website": "Strona",
+        "portfolio": "Portfolio",
+        "location": "Lokalizacja"
+      },
+      "location": "Łódź · praca zdalna PL / UE · etat lub B2B",
+      "summary": "Specjalista ds. social media i twórca treści. Prowadzę social media od strategii treści po analizę wyników: planuję kalendarz publikacji, nagrywam i montuję wideo krótkiej formy (Reels, TikTok, YouTube Shorts), robię zdjęcia i grafiki, piszę teksty i prowadzę społeczność. Moja rolka zebrała 789 627 wyświetleń na 4 platformach (Metricool, stan na 9.12.2026). Z Cursorem i Claude buduję strony w Next.js i automatyzacje w Pythonie, prowadzę zespół 10+ botów AI do researchu i analizy wyników, współtworzę Asistela, asystenta głosowego AI. Od 17 lat pracuję przed kamerą.",
+      "skills": [
+        {
+          "group": "Social media i content",
+          "items": [
+            "social media management",
+            "strategia treści",
+            "content marketing",
+            "kalendarz publikacji",
+            "wideo krótkiej formy: Reels, TikTok, YouTube Shorts",
+            "scenariusze i storyboard",
+            "copywriting",
+            "storytelling",
+            "community management",
+            "personal branding"
+          ]
+        },
+        {
+          "group": "Produkcja",
+          "items": [
+            "montaż wideo",
+            "fotografia",
+            "grafika do social media",
+            "występowanie przed kamerą",
+            "nagrania we własnym studiu"
+          ]
+        },
+        {
+          "group": "Analityka",
+          "items": [
+            "analiza wyników i raportowanie",
+            "zasięg, wyświetlenia, zaangażowanie, przyrost obserwujących"
+          ]
+        },
+        {
+          "group": "Klient i sprzedaż",
+          "items": [
+            "obsługa klienta",
+            "sprzedaż",
+            "komunikacja z klientem",
+            "analiza potrzeb klienta"
+          ]
+        },
+        {
+          "group": "AI i automatyzacje",
+          "items": [
+            "agenci AI",
+            "prompt engineering",
+            "grafika generowana przez AI",
+            "automatyzacje w Pythonie",
+            "strony www w Next.js"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "group": "Montaż i grafika",
+          "items": [
+            "DaVinci Resolve Studio",
+            "CapCut (desktop i Pro)",
+            "Canva Pro",
+            "Edits"
+          ]
+        },
+        {
+          "group": "AI",
+          "items": [
+            "Claude",
+            "Grok",
+            "GPT-Image",
+            "Midjourney",
+            "Clips Kitty (własne narzędzie)"
+          ]
+        },
+        {
+          "group": "Publikacja i analityka",
+          "items": [
+            "Metricool",
+            "Meta Business Suite",
+            "Arkusze Google"
+          ]
+        },
+        {
+          "group": "Technika",
+          "items": [
+            "Python",
+            "ffmpeg",
+            "Next.js",
+            "Cursor"
+          ]
+        },
+        {
+          "group": "Sprzęt",
+          "items": [
+            "Canon EOS R6 II",
+            "DJI RS 4",
+            "DJI Pocket 3",
+            "DJI Mic 3",
+            "Samsung Galaxy S24",
+            "Focusrite Scarlett",
+            "oświetlenie studyjne"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "period": "2025 – obecnie",
+          "role": "Twórca treści · social media",
+          "company": "Marka osobista @maciejvsufa",
+          "context": "Instagram, Facebook, YouTube, TikTok",
+          "bullets": [
+            "Prowadzę cały proces treści na 4 platformach: strategia, scenariusz, nagranie, montaż, grafika, tekst i publikacja.",
+            "Rolka z 789 627 wyświetleniami na Facebooku, YouTube, TikToku i Instagramie (Metricool, stan na 9.12.2026).",
+            "Zwiększyłem liczbę obserwujących na Facebooku o 15% w 14 dni (12–25.11.2026: z 4 489 do 5 169).",
+            "Planuję kalendarz treści, analizuję wyniki w Metricool i Meta Business Suite, prowadzę rozmowy ze społecznością.",
+            "Zbudowałem i prowadzę zespół 10+ botów AI, które robią research, analizę wyników i plan treści."
+          ]
+        },
+        {
+          "period": "12.2025 – obecnie",
+          "role": "Właściciel",
+          "company": "LEV",
+          "context": "Treści i strony www dla firm",
+          "bullets": [
+            "Tworzę treści dla firm od pomysłu po publikację.",
+            "Buduję strony www w Next.js z Cursorem i Claude, m.in. maciejvsufa.pl."
+          ]
+        },
+        {
+          "period": "2026 – obecnie",
+          "role": "Współudziałowiec",
+          "company": "Tercet Labs",
+          "context": "Spółka, która wdraża AI w firmach (tercetlabs.pl)",
+          "bullets": [
+            "Współtworzę Asistela (asistel.pl), asystenta głosowego AI, który odbiera telefony: odpowiadam za produkt i komunikację z klientem."
+          ]
+        },
+        {
+          "period": "03.2022 – 10.2024",
+          "role": "Specjalista ds. sprzedaży i obsługi klienta",
+          "company": "Elen sp. z o.o.",
+          "context": "Producent mebli",
+          "bullets": [
+            "Doradzałem klientom przy wyborze mebli i dopasowywałem ofertę do ich potrzeb.",
+            "Prowadziłem sprzedaż i obsługę klienta: odpowiadałem na pytania i wątpliwości przed zakupem."
+          ]
+        },
+        {
+          "period": "2012 – 2014",
+          "role": "Doradca klientów indywidualnych",
+          "company": "Agencja Allianz",
+          "context": "Warszawa",
+          "bullets": [
+            "Analizowałem potrzeby klientów i dobierałem dla nich rozwiązania finansowo-ubezpieczeniowe.",
+            "Budowałem długoterminowe relacje z klientami."
+          ]
+        },
+        {
+          "period": "2009 – obecnie",
+          "role": "Aktor",
+          "company": "Film, telewizja, teatr",
+          "context": "Swoboda przed kamerą i mikrofonem",
+          "bullets": [
+            "Główna rola: detektyw Robert Barcz w serialu „Gliniarze” (Polsat, 2016–2017).",
+            "„Kobiety mafii” (reż. Patryk Vega), Opera Narodowa 2023 i 2025, łącznie 24 role w filmie i TV."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "name": "Portfolio",
+          "url": "https://maciejvsufa.pl/portfolio/",
+          "desc": "rolki, posty i zdjęcia w jednym miejscu: maciejvsufa.pl/portfolio"
+        },
+        {
+          "name": "Clips Kitty",
+          "desc": "własne narzędzie, które z długiego nagrania robi krótkie klipy (Whisper i model językowy)"
+        }
+      ],
+      "languages": [
+        "Polski — ojczysty",
+        "Angielski — B1/B2"
+      ]
+    }
   },
   "en": {
     "lang": "en",
@@ -373,6 +575,208 @@
         "text": "on camera",
         "note": "incl. the lead role in “Gliniarze” (Polsat)"
       }
-    ]
+    ],
+    "ats": {
+      "title": "Social Media Specialist · Content Creator · AI",
+      "labels": {
+        "contact": "Contact",
+        "summary": "Summary",
+        "skills": "Core Skills",
+        "experience": "Work Experience",
+        "projects": "Projects",
+        "education": "Education and Certifications",
+        "tools": "Tools",
+        "languages": "Languages",
+        "phone": "Phone",
+        "email": "Email",
+        "website": "Website",
+        "portfolio": "Portfolio",
+        "location": "Location"
+      },
+      "location": "Łódź, Poland · remote PL / EU · full-time or B2B",
+      "summary": "Social media specialist and content creator. I run social media from content strategy to performance analysis: I plan the publishing calendar, shoot and edit short-form video (Reels, TikTok, YouTube Shorts), take photos, design graphics, write copy and manage the community. One of my reels reached 789,627 views across 4 platforms (Metricool, as of 9.12.2026). With Cursor and Claude I build websites in Next.js and Python automations, I run a team of 10+ AI bots for research and performance analysis, and I co-created Asistel, an AI voice assistant. 17 years of on-camera experience.",
+      "skills": [
+        {
+          "group": "Social media and content",
+          "items": [
+            "social media management",
+            "content strategy",
+            "content marketing",
+            "content calendar",
+            "short-form video: Reels, TikTok, YouTube Shorts",
+            "scripts and storyboards",
+            "copywriting",
+            "storytelling",
+            "community management",
+            "personal branding"
+          ]
+        },
+        {
+          "group": "Production",
+          "items": [
+            "video editing",
+            "photography",
+            "social media graphics",
+            "on-camera presence",
+            "filming in my own studio"
+          ]
+        },
+        {
+          "group": "Analytics",
+          "items": [
+            "performance analysis and reporting",
+            "reach, views, engagement, follower growth"
+          ]
+        },
+        {
+          "group": "Customers and sales",
+          "items": [
+            "customer service",
+            "sales",
+            "client communication",
+            "client needs analysis"
+          ]
+        },
+        {
+          "group": "AI and automation",
+          "items": [
+            "AI agents",
+            "prompt engineering",
+            "AI-generated graphics",
+            "Python automations",
+            "websites in Next.js"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "group": "Editing and design",
+          "items": [
+            "DaVinci Resolve Studio",
+            "CapCut (desktop and Pro)",
+            "Canva Pro",
+            "Edits"
+          ]
+        },
+        {
+          "group": "AI",
+          "items": [
+            "Claude",
+            "Grok",
+            "GPT-Image",
+            "Midjourney",
+            "Clips Kitty (my own tool)"
+          ]
+        },
+        {
+          "group": "Publishing and analytics",
+          "items": [
+            "Metricool",
+            "Meta Business Suite",
+            "Google Sheets"
+          ]
+        },
+        {
+          "group": "Tech",
+          "items": [
+            "Python",
+            "ffmpeg",
+            "Next.js",
+            "Cursor"
+          ]
+        },
+        {
+          "group": "Gear",
+          "items": [
+            "Canon EOS R6 II",
+            "DJI RS 4",
+            "DJI Pocket 3",
+            "DJI Mic 3",
+            "Samsung Galaxy S24",
+            "Focusrite Scarlett",
+            "studio lights"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "period": "2025 – present",
+          "role": "Content Creator · Social Media",
+          "company": "Personal brand @maciejvsufa",
+          "context": "Instagram, Facebook, YouTube, TikTok",
+          "bullets": [
+            "Run the full content process on 4 platforms: strategy, script, shoot, edit, graphics, copy and publishing.",
+            "Reel with 789,627 views across Facebook, YouTube, TikTok and Instagram (Metricool, as of 9.12.2026).",
+            "Grew Facebook followers by 15% in 14 days (12–25.11.2026: from 4,489 to 5,169).",
+            "Plan the content calendar, analyse performance in Metricool and Meta Business Suite, and talk with the community.",
+            "Built and run a team of 10+ AI bots that handle research, performance analysis and content planning."
+          ]
+        },
+        {
+          "period": "12.2025 – present",
+          "role": "Owner",
+          "company": "LEV",
+          "context": "Content and websites for companies",
+          "bullets": [
+            "Create content for companies from idea to publishing.",
+            "Build websites in Next.js with Cursor and Claude, incl. maciejvsufa.pl."
+          ]
+        },
+        {
+          "period": "2026 – present",
+          "role": "Shareholder",
+          "company": "Tercet Labs",
+          "context": "A company that brings AI into businesses (tercetlabs.pl)",
+          "bullets": [
+            "Co-creator of Asistel (asistel.pl), an AI voice assistant that answers phone calls: responsible for product and client communication."
+          ]
+        },
+        {
+          "period": "03.2022 – 10.2024",
+          "role": "Sales and Customer Service Specialist",
+          "company": "Elen sp. z o.o.",
+          "context": "Furniture manufacturer",
+          "bullets": [
+            "Advised customers on choosing furniture and matched the offer to their needs.",
+            "Handled sales and customer service: answered questions and concerns before purchase."
+          ]
+        },
+        {
+          "period": "2012 – 2014",
+          "role": "Personal Client Advisor",
+          "company": "Allianz Agency",
+          "context": "Warsaw",
+          "bullets": [
+            "Analysed client needs and selected financial and insurance solutions for them.",
+            "Built long-term client relationships."
+          ]
+        },
+        {
+          "period": "2009 – present",
+          "role": "Actor",
+          "company": "Film, television, theatre",
+          "context": "At ease in front of the camera and the microphone",
+          "bullets": [
+            "Lead role: detective Robert Barcz in the series “Gliniarze” (Polsat, 2016–2017).",
+            "“Kobiety mafii” (dir. Patryk Vega), Polish National Opera 2023 and 2025, 24 film and TV credits in total."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "name": "Portfolio",
+          "url": "https://maciejvsufa.pl/en/portfolio/",
+          "desc": "reels, posts and photos in one place: maciejvsufa.pl/en/portfolio"
+        },
+        {
+          "name": "Clips Kitty",
+          "desc": "my own tool that turns a long recording into short clips (Whisper and a language model)"
+        }
+      ],
+      "languages": [
+        "Polish — native",
+        "English — B1/B2"
+      ]
+    }
   }
 }

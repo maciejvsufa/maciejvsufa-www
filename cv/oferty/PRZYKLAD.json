@@ -1,0 +1,7 @@
+{
+  "nazwa": "PRZYKLAD",
+  "lang": "pl",
+  "title": "",
+  "summary": "",
+  "ogloszenie": "Wklej tu cały tekst ogłoszenia: obowiązki, wymagania, mile widziane.\nPuste title i summary = zostają te z cv/content.json (pole ats)."
+}

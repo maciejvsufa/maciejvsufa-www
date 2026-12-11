@@ -46,3 +46,6 @@ lhd.json
 
 # wewnętrzne notatki — NIE publikować w publicznym repo
 COPY-maciejvsufa.md
+
+# warianty CV pod konkretne oferty (lokalnie)
+/cv/oferty/out/

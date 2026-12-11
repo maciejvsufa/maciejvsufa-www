@@ -40,6 +40,15 @@ Wyjście w `public/cv/`:
 - `Maciej_Sufa_CV.pdf` / `.docx` — PL (link na stronie: „Pobierz CV")
 - `Maciej_Sufa_CV_EN.pdf` / `.docx` — EN
 
+### CV pod systemy rekrutacyjne (ATS)
+Treść w `cv/content.json` → pole `ats` (PL i EN). Ładne CV tego pola nie czyta.
+```bash
+npm run build:cv:ats                                  # cv/oferty/out/ogolne/Maciej_Sufa_CV(_EN).pdf/.docx
+npm run build:cv:ats -- --oferta cv/oferty/firma.json # wariant pod ogłoszenie + raport pokrycia
+```
+Plik oferty: skopiuj `cv/oferty/PRZYKLAD.json`, wklej tekst ogłoszenia. Wynik ląduje w `cv/oferty/out/<nazwa>/Maciej_Sufa_CV.pdf` (poza gitem i stroną). Nazwa pliku celowo bez „ATS” i bez nazwy firmy.
+Jedna kolumna, Arial, bez tabel i zdjęcia, maks. 2 strony (generator pilnuje limitu).
+
 ## Struktura
 | Ścieżka | Co |
 | --- | --- |
