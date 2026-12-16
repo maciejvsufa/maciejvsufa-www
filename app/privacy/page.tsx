@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 import { content } from "@/lib/content";
 import { Foot } from "@/components/sections/cv-sections";
+import { CookieSettingsLink } from "@/components/consent-analytics";
 
 const TITLE = "Polityka prywatności — Maciej V. Sufa";
 const DESC = "Jakie dane zbiera strona maciejvsufa.pl, kto jest administratorem i jakie masz prawa.";
@@ -50,6 +51,25 @@ export default function Privacy() {
               polityce prywatności Metricool
             </a>
             . Możesz zablokować te statystyki dowolnym blokerem treści w przeglądarce.
+          </p>
+          <p>
+            Jeśli zgodzisz się w banerze na dole strony, włączam też <strong>Google Analytics 4</strong>{" "}
+            (Google Ireland Ltd.). Zapisuje on w przeglądarce pliki cookie <code>_ga</code> i{" "}
+            <code>_ga_*</code> (do 2 lat) i zbiera podobne dane: odwiedzane podstrony, źródło
+            wejścia, typ urządzenia, przybliżoną lokalizację oraz kliknięcia, np. w link e-mail.
+            Sygnały reklamowe są wyłączone, a dane nie służą do reklam. Bez Twojej zgody skrypt
+            Google się nie ładuje. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a RODO). Zgodę możesz
+            w każdej chwili wycofać:{" "}
+            <CookieSettingsLink label="zmień ustawienia cookies" />. Szczegóły w{" "}
+            <a
+              className="text-accent hover:text-accent2"
+              href="https://policies.google.com/privacy?hl=pl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              polityce prywatności Google
+            </a>
+            .
           </p>
           <p>
             Kontakt odbywa się przez link e-mail (mailto). Jeśli napiszesz na{" "}

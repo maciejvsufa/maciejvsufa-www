@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { HtmlLang } from "@/components/html-lang";
 import { Foot } from "@/components/sections/cv-sections";
+import { CookieSettingsLink } from "@/components/consent-analytics";
 import { site } from "@/lib/site";
 import { content } from "@/lib/content";
 
@@ -49,6 +50,25 @@ export default function PrivacyEn() {
               Metricool privacy policy
             </a>
             . You can block these statistics with any content blocker.
+          </p>
+          <p>
+            If you agree in the banner at the bottom of the page, I also turn on{" "}
+            <strong>Google Analytics 4</strong> (Google Ireland Ltd.). It stores the cookies{" "}
+            <code>_ga</code> and <code>_ga_*</code> (up to 2 years) and collects similar data: pages
+            viewed, referring source, device type, approximate location and clicks such as the
+            e-mail link. Advertising signals are off and the data is not used for ads. Without your
+            consent the Google script does not load. Legal basis: your consent (Art. 6(1)(a) GDPR).
+            You can withdraw it at any time: <CookieSettingsLink label="change cookie settings" />.
+            Details:{" "}
+            <a
+              className="text-accent hover:text-accent2"
+              href="https://policies.google.com/privacy?hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google privacy policy
+            </a>
+            .
           </p>
           <p>
             Contact works through an e-mail link (mailto). If you write to{" "}

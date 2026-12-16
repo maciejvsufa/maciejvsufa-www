@@ -3,6 +3,7 @@ import { Inter_Tight } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { site } from "@/lib/site";
+import { ConsentAnalytics } from "@/components/consent-analytics";
 
 // Inter Tight (Google Fonts, darmowy) to najbliższy odpowiednik Inter Display z szablonu Makro.
 // next/font pobiera plik przy budowaniu i serwuje go z naszej domeny (bez połączeń z Google).
@@ -128,6 +129,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Google Analytics — ładuje się dopiero po zgodzie z banera */}
+        <ConsentAnalytics />
         {/* statystyki odwiedzin Metricool — opisane w polityce prywatności (/privacy) */}
         <Script id="metricool" strategy="afterInteractive">{`function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1bd4571b11a250b1f95a885d89b31222"})});`}</Script>
       </body>
