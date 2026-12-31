@@ -9,12 +9,14 @@
  *
  *   npm run build:cv:ats -- --oferta cv/oferty/nazwa.json
  *     → cv/oferty/out/<nazwa>/Maciej_Sufa_CV.{pdf,docx} + raport dopasowania.
- *     Plik oferty: { "nazwa", "lang": "pl"|"en", "title"?, "summary"?, "ogloszenie" }
+ *     Plik oferty: { "nazwa", "lang": "pl"|"en", "title"?, "summary"?, "zdjecie"?, "ogloszenie" }
+ *     "zdjecie": true → zdjęcie w prawym górnym rogu (praca przed kamerą, mail do człowieka).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
+import sharp from "sharp";
 import {
   Document,
   Packer,
@@ -22,6 +24,11 @@ import {
   TextRun,
   HeadingLevel,
   ExternalHyperlink,
+  ImageRun,
+  HorizontalPositionAlign,
+  HorizontalPositionRelativeFrom,
+  VerticalPositionRelativeFrom,
+  TextWrappingType,
 } from "docx";
 import { esc } from "./cv-shared.mjs";
 
@@ -31,7 +38,7 @@ const content = JSON.parse(fs.readFileSync(path.join(ROOT, "cv", "content.json")
 
 const MAX_PAGES = 2;
 
-/** Twarda spacja w liczbach typu „789 627”, żeby nie łamały się między linie. */
+/** Twarda spacja w liczbach typu „897 472”, żeby nie łamały się między linie. */
 const nb = (s) => String(s).replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0");
 
 /** Dane jednej wersji: wspólne pola + pole ats, z ewentualnymi zmianami z oferty. */
@@ -45,22 +52,35 @@ function cvData(locale, override = {}) {
     title: override.title || a.title,
     summary: nb(override.summary || a.summary),
     labels: a.labels,
-    location: a.location,
+    location: override.location || a.location,
     phone: d.header.phone,
     email: d.header.email,
     website: d.header.websiteUrl,
     linkedin: d.header.social?.find((s) => s.name === "LinkedIn")?.url,
     portfolio: a.projects.find((p) => p.name === "Portfolio")?.url,
-    skills: a.skills,
-    tools: a.tools,
-    experience: a.experience.map((j) => ({ ...j, bullets: j.bullets.map(nb) })),
+    // Oferta może podać własną kolejność i akcenty. Fakty nadal tylko z content.json.
+    skills: override.skills || a.skills,
+    tools: override.tools || a.tools,
+    experience: (override.experience || a.experience).map((j) => ({ ...j, bullets: j.bullets.map(nb) })),
     projects: a.projects,
     education: d.education,
     certificate: d.certificate,
     languages: a.languages,
     rodo: d.rodo,
+    photo: override.zdjecie === true,
   };
 }
+
+/** Zdjęcie tylko na życzenie oferty; tekst CV zostaje w jednej kolumnie. */
+const PHOTO = { width: 113, height: 141 };
+const photoBuffer = () =>
+  sharp(path.join(ROOT, "cv", "maciej-garnitur.png")).resize(PHOTO.width * 4, PHOTO.height * 4, { fit: "cover", position: "top" }).jpeg({ quality: 85, mozjpeg: true }).toBuffer();
+
+/** Adresy w liniach kontaktu są klikalne. */
+const linkify = (l) =>
+  esc(l)
+    .replace(/(https?:\/\/\S+)/g, '<a href="$1">$1</a>')
+    .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>');
 
 function contactLines(c) {
   const L = c.labels;
@@ -83,7 +103,7 @@ function educationLines(c) {
 
 // ---------- HTML → PDF ----------
 
-function buildHtml(c) {
+async function buildHtml(c) {
   const L = c.labels;
   const groups = (gs) =>
     gs.map((g) => `<p><strong>${esc(g.group)}:</strong> ${esc(g.items.join(", "))}</p>`).join("\n");
@@ -105,7 +125,7 @@ function buildHtml(c) {
 <meta charset="utf-8" />
 <title>${esc(c.name)} — CV</title>
 <style>
-  @page { size: A4; margin: 16mm 18mm; }
+  @page { size: A4; margin: 14mm 18mm; }
   body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #000; }
   h1 { font-size: 18pt; margin: 0; }
   .title { font-size: 12pt; margin: 2pt 0 8pt; }
@@ -115,15 +135,18 @@ function buildHtml(c) {
   .meta { margin-bottom: 2pt; }
   ul { margin: 2pt 0 4pt; padding-left: 16pt; }
   li { margin-bottom: 2pt; }
+  a { color: #000; }
+  .foto { float: right; width: 30mm; height: 37.5mm; margin: 0 0 4mm 6mm; }
   .rodo { font-size: 8.5pt; margin-top: 12pt; }
   h2, h3 { break-after: avoid; }
   li { break-inside: avoid; }
 </style>
 </head>
 <body>
+  ${c.photo ? `<img class="foto" alt="" src="data:image/jpeg;base64,${(await photoBuffer()).toString("base64")}" />` : ""}
   <h1>${esc(c.name)}</h1>
   <p class="title">${esc(c.title)}</p>
-  ${contactLines(c).map((l) => `<p>${esc(l)}</p>`).join("\n  ")}
+  ${contactLines(c).map((l) => `<p>${linkify(l)}</p>`).join("\n  ")}
 
   <h2>${esc(L.summary)}</h2>
   <p>${esc(c.summary)}</p>
@@ -200,7 +223,23 @@ function groupParagraph(g) {
 async function buildDocx(c, outPath) {
   const L = c.labels;
   const children = [
-    new Paragraph({ heading: HeadingLevel.TITLE, spacing: { after: 40 }, children: [new TextRun(c.name)] }),
+    new Paragraph({ heading: HeadingLevel.TITLE, spacing: { after: 40 }, children: [
+        new TextRun(c.name),
+        ...(c.photo
+          ? [
+              new ImageRun({
+                type: "jpg",
+                data: await photoBuffer(),
+                transformation: PHOTO,
+                floating: {
+                  horizontalPosition: { relative: HorizontalPositionRelativeFrom.MARGIN, align: HorizontalPositionAlign.RIGHT },
+                  verticalPosition: { relative: VerticalPositionRelativeFrom.PARAGRAPH, offset: 0 },
+                  wrap: { type: TextWrappingType.SQUARE },
+                },
+              }),
+            ]
+          : []),
+      ] }),
     para(c.title, { run: { size: 24 }, spacing: { after: 120 } }),
     ...contactLines(c).map((l) => {
       const m = l.match(/^(.*?: )(https?:\/\/\S+)$/);
@@ -277,26 +316,43 @@ const STOP = new Set(
   "oraz lub jest będzie twój twoja twoje twoich nasz nasza nasze naszego mile widziane wymagania obowiązki zakres pracy praca with your will have the and for our you are this that from about".split(" ")
 );
 const words = (s) => norm(s).match(/[\p{L}\p{N}+#.]{4,}/gu)?.filter((w) => !STOP.has(w)) || [];
-// Rdzeń = 5 pierwszych znaków: zgrubnie łapie polską odmianę („strategia” / „strategii”).
-const stem = (w) => w.replace(/\.+$/, "").slice(0, 5);
+// Rdzeń = 4 pierwsze znaki: zgrubnie łapie polską odmianę („strategia” / „strategii”).
+const stem = (w) => w.replace(/\.+$/, "").slice(0, 4);
 
 /**
- * Raport dopasowania: które linie ogłoszenia CV pokrywa. Linia jest pokryta,
- * gdy co najmniej 60% jej słów ma rdzeń obecny w treści CV.
+ * Nazwy własne z linii ogłoszenia (narzędzia, marki, skróty: „Meta Ads”, „GA4”, „KPI”):
+ * słowa z wielkiej litery poza pierwszym słowem linii albo zawierające cyfrę.
+ */
+const names = (line) =>
+  line
+    .split(/[\s,;()/]+/)
+    .slice(1)
+    .map((w) => w.replace(/[.:]+$/, ""))
+    .filter((w) => w.length >= 2 && (/^\p{Lu}/u.test(w) || /\d/.test(w)));
+
+/**
+ * Raport dopasowania: które linie ogłoszenia CV pokrywa. Linia jest pokryta, gdy
+ * co najmniej połowa jej słów ma rdzeń obecny w CV ORAZ każda nazwa własna
+ * (narzędzie, marka, skrót) pada w CV dosłownie — po rdzeniu „Meta Ads” udawałoby
+ * „Meta Business Suite”.
  */
 function matchReport(c, ad) {
   const text = norm(ad);
   const found = phrasesOf(c).filter((p) => text.includes(norm(p)));
-  const cvStems = new Set(words(JSON.stringify(c)).map(stem));
+  const cvJson = JSON.stringify(c);
+  const cvStems = new Set(words(cvJson).map(stem));
+  const cvTokens = new Set(norm(cvJson).split(/[^\p{L}\p{N}+#]+/u));
   const lines = ad
     .split(/\r?\n/)
     .map((l) => l.replace(/^[\s•\-*–·]+/, "").trim())
     .filter((l) => l.length > 12 && !l.endsWith(":"));
-  const gaps = lines.filter((l) => {
+  const gaps = [];
+  for (const l of lines) {
+    const missingNames = names(l).filter((n) => !cvTokens.has(norm(n)));
     const ws = words(l);
-    if (!ws.length) return false;
-    return ws.filter((w) => cvStems.has(stem(w))).length / ws.length < 0.6;
-  });
+    const share = ws.length ? ws.filter((w) => cvStems.has(stem(w))).length / ws.length : 1;
+    if (missingNames.length || share < 0.5) gaps.push({ line: l, missingNames });
+  }
   return { found, lines, gaps };
 }
 
@@ -306,7 +362,7 @@ async function buildOne(c, base, dir) {
   fs.mkdirSync(dir, { recursive: true });
   const pdf = path.join(dir, `${base}.pdf`);
   const docx = path.join(dir, `${base}.docx`);
-  const pages = await htmlToPdf(buildHtml(c), pdf);
+  const pages = await htmlToPdf(await buildHtml(c), pdf);
   console.log(`✓ PDF   ${path.relative(ROOT, pdf)} (${pages} str.)`);
   await buildDocx(c, docx);
   console.log(`✓ DOCX  ${path.relative(ROOT, docx)}`);
@@ -339,7 +395,9 @@ async function main() {
     console.log(`Frazy z CV, które padają w ogłoszeniu: ${r.found.join(", ") || "—"}`);
     if (r.gaps.length) {
       console.log(`\nLinie ogłoszenia bez pokrycia w CV (dopisz tylko to, co obronisz na rozmowie):`);
-      r.gaps.forEach((g) => console.log(`  - ${g}`));
+      r.gaps.forEach((g) =>
+        console.log(`  - ${g.line}${g.missingNames.length ? `\n      brak w CV: ${g.missingNames.join(", ")}` : ""}`)
+      );
     }
   }
 }

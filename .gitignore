@@ -49,3 +49,5 @@ COPY-maciejvsufa.md
 
 # warianty CV pod konkretne oferty (lokalnie)
 /cv/oferty/out/
+/cv/oferty/*.json
+!/cv/oferty/PRZYKLAD.json

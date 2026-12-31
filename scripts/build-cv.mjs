@@ -43,6 +43,9 @@ const photoBuffer = await sharp(photoSrcPath)
   .toBuffer();
 const photoDataUrl = `data:image/jpeg;base64,${photoBuffer.toString("base64")}`;
 
+/** Portfolio otwiera się jednym kliknięciem, tuż pod telefonem i mailem. */
+const portfolioUrl = (header, locale) => `${header.websiteUrl.replace(/\/$/, "")}/${locale === "en" ? "en/" : ""}portfolio/`;
+
 function renderSkills(skills) {
   return skills
     .map(
@@ -123,6 +126,8 @@ function buildHtml(locale) {
         <a href="tel:${esc(header.phone.replace(/\s/g, ""))}">${esc(header.phone)}</a>
         <span class="label">E-mail</span>
         <a href="mailto:${esc(header.email)}">${esc(header.email)}</a>
+        <span class="label">Portfolio</span>
+        <a href="${esc(portfolioUrl(header, locale))}">${esc(portfolioUrl(header, locale).replace("https://", "").replace(/\/$/, ""))}</a>
         <span class="label">WWW</span>
         <a href="${esc(header.websiteUrl)}">${esc(header.website)}</a>
         ${renderSocial(header, labels)}
@@ -289,6 +294,15 @@ async function buildDocx(locale, outPath) {
     }),
     bodyText(`${header.phone}`, { color: "E8E2D4" }),
     bodyText(header.email, { color: "E8E2D4" }),
+    new Paragraph({
+      spacing: { after: 80 },
+      children: [
+        new ExternalHyperlink({
+          link: portfolioUrl(header, locale),
+          children: [new TextRun({ text: portfolioUrl(header, locale).replace("https://", "").replace(/\/$/, ""), size: 20, color: "E8E2D4", underline: { type: UnderlineType.SINGLE, color: "C9C0AD" } })],
+        }),
+      ],
+    }),
     bodyText(header.website, { color: "E8E2D4" }),
     ...socialParagraphs(header, labels),
     ...(header.github ? [bodyText(header.github, { color: "E8E2D4" })] : []),

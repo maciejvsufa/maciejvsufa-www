@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "pl_PL",
     type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: TITLE }],
+    images: [{ url: "/portfolio/og-pl.jpg", width: 1200, height: 630, alt: TITLE }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/portfolio/og-pl.jpg"] },
 };
 
 export default function Portfolio() {

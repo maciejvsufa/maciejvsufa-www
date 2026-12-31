@@ -44,7 +44,7 @@
         {
           "name": "Facebook",
           "handle": "@maciejvsufa",
-          "url": "https://www.facebook.com/maciejvsufa"
+          "url": "https://www.facebook.com/maciejsufa"
         },
         {
           "name": "LinkedIn",
@@ -77,7 +77,7 @@
           "Claude · Grok",
           "GPT-Image · Midjourney",
           "Clips Kitty (własne narzędzie)",
-          "Python · ffmpeg"
+          "Python · ffmpeg · Remotion"
         ]
       },
       {
@@ -171,14 +171,14 @@
     "rodo": "Wyrażam zgodę na przetwarzanie moich danych osobowych zawartych w CV w celu prowadzenia rekrutacji na stanowisko, na które aplikuję.",
     "highlights": [
       {
-        "big": "789 627",
-        "text": "wyświetleń jednej rolki na 4 platformach",
-        "note": "Metricool, stan na 9.12.2026"
+        "big": "897 472",
+        "text": "wyświetlenia jednej rolki na 4 platformach",
+        "note": "Metricool, stan na 31.12.2026"
       },
       {
-        "big": "+15%",
-        "text": "obserwujących na Facebooku w 14 dni",
-        "note": "12–25.11.2026: z 4 489 do 5 169"
+        "big": "+27%",
+        "text": "obserwujących na Facebooku w 7 tygodni",
+        "note": "12.11–30.12.2026: z 4 489 do 5 694"
       },
       {
         "big": "17 lat",
@@ -204,7 +204,7 @@
         "location": "Lokalizacja"
       },
       "location": "Łódź · praca zdalna PL / UE · etat lub B2B",
-      "summary": "Specjalista ds. social media i twórca treści. Prowadzę social media od strategii treści po analizę wyników: planuję kalendarz publikacji, nagrywam i montuję wideo krótkiej formy (Reels, TikTok, YouTube Shorts), robię zdjęcia i grafiki, piszę teksty i prowadzę społeczność. Moja rolka zebrała 789 627 wyświetleń na 4 platformach (Metricool, stan na 9.12.2026). Z Cursorem i Claude buduję strony w Next.js i automatyzacje w Pythonie, prowadzę zespół 10+ botów AI do researchu i analizy wyników, współtworzę Asistela, asystenta głosowego AI. Od 17 lat pracuję przed kamerą.",
+      "summary": "Specjalista ds. social media i twórca treści. Prowadzę social media od strategii treści po analizę wyników: planuję kalendarz publikacji, nagrywam i montuję wideo krótkiej formy (Reels, TikTok, YouTube Shorts), robię zdjęcia i grafiki, piszę teksty i prowadzę społeczność. Moja rolka zebrała 897 472 wyświetlenia na 4 platformach (Metricool, stan na 31.12.2026). Z Cursorem i Claude buduję strony w Next.js i automatyzacje w Pythonie, prowadzę zespół 10+ botów AI do researchu i analizy wyników, współtworzę Asistela, asystenta głosowego AI. Od 17 lat pracuję przed kamerą.",
       "skills": [
         {
           "group": "Social media i content",
@@ -272,6 +272,7 @@
           "group": "AI",
           "items": [
             "Claude",
+            "ChatGPT",
             "Grok",
             "GPT-Image",
             "Midjourney",
@@ -283,7 +284,8 @@
           "items": [
             "Metricool",
             "Meta Business Suite",
-            "Arkusze Google"
+            "Arkusze Google",
+            "HubSpot (formularze, mailing)"
           ]
         },
         {
@@ -291,7 +293,9 @@
           "items": [
             "Python",
             "ffmpeg",
+            "Remotion (montaż wideo w kodzie, z Claude)",
             "Next.js",
+            "WordPress",
             "Cursor"
           ]
         },
@@ -316,8 +320,8 @@
           "context": "Instagram, Facebook, YouTube, TikTok",
           "bullets": [
             "Prowadzę cały proces treści na 4 platformach: strategia, scenariusz, nagranie, montaż, grafika, tekst i publikacja.",
-            "Rolka z 789 627 wyświetleniami na Facebooku, YouTube, TikToku i Instagramie (Metricool, stan na 9.12.2026).",
-            "Zwiększyłem liczbę obserwujących na Facebooku o 15% w 14 dni (12–25.11.2026: z 4 489 do 5 169).",
+            "Rolka z 897 472 wyświetleniami na Facebooku, YouTube, TikToku i Instagramie (Metricool, stan na 31.12.2026).",
+            "Zwiększyłem liczbę obserwujących na Facebooku o 27% w 7 tygodni (12.11–30.12.2026: z 4 489 do 5 694).",
             "Planuję kalendarz treści, analizuję wyniki w Metricool i Meta Business Suite, prowadzę rozmowy ze społecznością.",
             "Zbudowałem i prowadzę zespół 10+ botów AI, które robią research, analizę wyników i plan treści."
           ]
@@ -329,7 +333,7 @@
           "context": "Treści i strony www dla firm",
           "bullets": [
             "Tworzę treści dla firm od pomysłu po publikację.",
-            "Buduję strony www w Next.js z Cursorem i Claude, m.in. maciejvsufa.pl."
+            "Buduję strony www w Next.js i WordPressie z Cursorem i Claude, m.in. maciejvsufa.pl, asistel.pl i tercetlabs.pl."
           ]
         },
         {
@@ -338,7 +342,7 @@
           "company": "Tercet Labs",
           "context": "Spółka, która wdraża AI w firmach (tercetlabs.pl)",
           "bullets": [
-            "Współtworzę Asistela (asistel.pl), asystenta głosowego AI, który odbiera telefony: odpowiadam za produkt i komunikację z klientem."
+            "Współtworzę Asistela (asistel.pl), aplikację PWA z asystentem głosowym AI, na której pracują apteki: odpowiadam za produkt i komunikację z klientem. Funkcje aplikacji programuję z agentami AI (Claude, Cursor)."
           ]
         },
         {
@@ -434,7 +438,7 @@
         {
           "name": "Facebook",
           "handle": "@maciejvsufa",
-          "url": "https://www.facebook.com/maciejvsufa"
+          "url": "https://www.facebook.com/maciejsufa"
         },
         {
           "name": "LinkedIn",
@@ -467,7 +471,7 @@
           "Claude · Grok",
           "GPT-Image · Midjourney",
           "Clips Kitty (my own tool)",
-          "Python · ffmpeg"
+          "Python · ffmpeg · Remotion"
         ]
       },
       {
@@ -561,14 +565,14 @@
     "rodo": "I consent to the processing of my personal data contained in this CV for the purpose of the recruitment process for the position I am applying for.",
     "highlights": [
       {
-        "big": "789,627",
+        "big": "897,472",
         "text": "views of one reel across 4 platforms",
-        "note": "Metricool, as of 9.12.2026"
+        "note": "Metricool, as of 31.12.2026"
       },
       {
-        "big": "+15%",
-        "text": "Facebook followers in 14 days",
-        "note": "12–25.11.2026: from 4,489 to 5,169"
+        "big": "+27%",
+        "text": "Facebook followers in 7 weeks",
+        "note": "12.11–30.12.2026: from 4,489 to 5,694"
       },
       {
         "big": "17 years",
@@ -594,7 +598,7 @@
         "location": "Location"
       },
       "location": "Łódź, Poland · remote PL / EU · full-time or B2B",
-      "summary": "Social media specialist and content creator. I run social media from content strategy to performance analysis: I plan the publishing calendar, shoot and edit short-form video (Reels, TikTok, YouTube Shorts), take photos, design graphics, write copy and manage the community. One of my reels reached 789,627 views across 4 platforms (Metricool, as of 9.12.2026). With Cursor and Claude I build websites in Next.js and Python automations, I run a team of 10+ AI bots for research and performance analysis, and I co-created Asistel, an AI voice assistant. 17 years of on-camera experience.",
+      "summary": "Social media specialist and content creator. I run social media from content strategy to performance analysis: I plan the publishing calendar, shoot and edit short-form video (Reels, TikTok, YouTube Shorts), take photos, design graphics, write copy and manage the community. One of my reels reached 897,472 views across 4 platforms (Metricool, as of 31.12.2026). With Cursor and Claude I build websites in Next.js and Python automations, I run a team of 10+ AI bots for research and performance analysis, and I co-created Asistel, an AI voice assistant. 17 years of on-camera experience.",
       "skills": [
         {
           "group": "Social media and content",
@@ -662,6 +666,7 @@
           "group": "AI",
           "items": [
             "Claude",
+            "ChatGPT",
             "Grok",
             "GPT-Image",
             "Midjourney",
@@ -673,7 +678,8 @@
           "items": [
             "Metricool",
             "Meta Business Suite",
-            "Google Sheets"
+            "Google Sheets",
+            "HubSpot (forms, email)"
           ]
         },
         {
@@ -681,7 +687,9 @@
           "items": [
             "Python",
             "ffmpeg",
+            "Remotion (code-based video editing, with Claude)",
             "Next.js",
+            "WordPress",
             "Cursor"
           ]
         },
@@ -706,8 +714,8 @@
           "context": "Instagram, Facebook, YouTube, TikTok",
           "bullets": [
             "Run the full content process on 4 platforms: strategy, script, shoot, edit, graphics, copy and publishing.",
-            "Reel with 789,627 views across Facebook, YouTube, TikTok and Instagram (Metricool, as of 9.12.2026).",
-            "Grew Facebook followers by 15% in 14 days (12–25.11.2026: from 4,489 to 5,169).",
+            "Reel with 897,472 views across Facebook, YouTube, TikTok and Instagram (Metricool, as of 31.12.2026).",
+            "Grew Facebook followers by 27% in 7 weeks (12.11–30.12.2026: from 4,489 to 5,694).",
             "Plan the content calendar, analyse performance in Metricool and Meta Business Suite, and talk with the community.",
             "Built and run a team of 10+ AI bots that handle research, performance analysis and content planning."
           ]
@@ -719,7 +727,7 @@
           "context": "Content and websites for companies",
           "bullets": [
             "Create content for companies from idea to publishing.",
-            "Build websites in Next.js with Cursor and Claude, incl. maciejvsufa.pl."
+            "Build websites in Next.js and WordPress with Cursor and Claude, incl. maciejvsufa.pl, asistel.pl and tercetlabs.pl."
           ]
         },
         {
@@ -728,7 +736,7 @@
           "company": "Tercet Labs",
           "context": "A company that brings AI into businesses (tercetlabs.pl)",
           "bullets": [
-            "Co-creator of Asistel (asistel.pl), an AI voice assistant that answers phone calls: responsible for product and client communication."
+            "Co-creator of Asistel (asistel.pl), a PWA with an AI voice assistant used daily by pharmacies: responsible for product and client communication. I build app features with AI coding agents (Claude, Cursor)."
           ]
         },
         {
