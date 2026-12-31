@@ -35,7 +35,7 @@ export type Post = {
 export const reels: Reel[] = [
   {
     id: "pokaz",
-    title: { pl: "Jedno nagranie, 30 sekund", en: "One take, 30 seconds" },
+    title: { pl: "Pokaz możliwości", en: "Showreel" },
   },
   {
     id: "magia",
