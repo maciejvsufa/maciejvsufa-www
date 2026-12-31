@@ -10,10 +10,12 @@ const P = "/portfolio/posty";
 
 /* ---------- rząd rolek: gra tylko ta, którą widać najbardziej ---------- */
 
-function ReelRail({ t, onOpen }: { t: PfCopy; onOpen: (r: Reel) => void }) {
+function ReelRail({ t, paused, onOpen }: { t: PfCopy; paused: boolean; onOpen: (r: Reel) => void }) {
   const rail = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [canPlay, setCanPlay] = useState(false);
+  // dźwięk przechodzi razem z aktywną rolką; gra zawsze jedna
+  const [sound, setSound] = useState(false);
   const ratios = useRef<number[]>(reels.map(() => 0));
 
   // wideo dopiero po załadowaniu strony i nie przy „mniej ruchu”
@@ -65,7 +67,23 @@ function ReelRail({ t, onOpen }: { t: PfCopy; onOpen: (r: Reel) => void }) {
         }}
       >
         {reels.map((r, i) => (
-          <ReelCard key={r.id} r={r} i={i} t={t} playing={canPlay && active === i} onOpen={onOpen} />
+          <ReelCard
+            key={r.id}
+            r={r}
+            i={i}
+            t={t}
+            active={active === i}
+            playing={!paused && (canPlay || sound) && active === i}
+            sound={sound && active === i}
+            onSound={() => {
+              setSound(!(sound && active === i));
+              setActive(i);
+            }}
+            onOpen={(reel) => {
+              setSound(false);
+              onOpen(reel);
+            }}
+          />
         ))}
       </div>
       <div className="pf-rail-nav">
@@ -84,13 +102,19 @@ function ReelCard({
   r,
   i,
   t,
+  active,
   playing,
+  sound,
+  onSound,
   onOpen,
 }: {
   r: Reel;
   i: number;
   t: PfCopy;
+  active: boolean;
   playing: boolean;
+  sound: boolean;
+  onSound: () => void;
   onOpen: (r: Reel) => void;
 }) {
   const vid = useRef<HTMLVideoElement>(null);
@@ -100,38 +124,51 @@ function ReelCard({
   useEffect(() => {
     const v = vid.current;
     if (!v) return;
-    if (playing) {
-      if (!v.src) v.src = `${R}/${r.id}-podglad.mp4`;
-      v.play().catch(() => setFailed(true)); // iPhone w trybie oszczędzania: zostaje plakat
-    } else {
+    v.muted = !sound;
+    if (!playing) {
       v.pause();
+      return;
     }
-  }, [playing, r.id]);
+    // podgląd jest lekki i bez dźwięku; pełny plik pobiera się dopiero po kliknięciu
+    const src = `${R}/${r.id}${sound ? "" : "-podglad"}.mp4`;
+    if (v.getAttribute("src") !== src) v.src = src;
+    v.play()
+      .then(() => setFailed(false))
+      .catch((e: DOMException) => {
+        if (e.name === "NotAllowedError") setFailed(true); // iPhone w trybie oszczędzania: zostaje plakat
+      });
+  }, [playing, sound, r.id]);
 
   return (
-    <button
-      type="button"
+    <div
       data-reel={i}
-      className={`pf-reel${playing && !failed ? " is-playing" : ""}`}
+      className={`pf-reel${playing && !failed ? " is-playing" : ""}${active ? " is-active" : ""}`}
       style={{ "--i": i } as React.CSSProperties}
-      onClick={() => onOpen(r)}
-      aria-label={t.playAria(title)}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${R}/${r.id}.webp`} alt="" width={540} height={960} loading={i < 3 ? "eager" : "lazy"} />
-      <video ref={vid} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
-      <span className="pf-reel-shade" aria-hidden="true" />
-      <span className="pf-reel-title">{title}</span>
-      <span className="pf-reel-play" aria-hidden="true">
-        <PlayIcon />
-      </span>
-    </button>
+      <button type="button" className="pf-reel-open" onClick={() => onOpen(r)} aria-label={t.playAria(title)}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${R}/${r.id}.webp`} alt="" width={540} height={960} loading={i < 3 ? "eager" : "lazy"} />
+        <video ref={vid} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+        <span className="pf-reel-shade" aria-hidden="true" />
+        <span className="pf-reel-title">{title}</span>
+      </button>
+      <button
+        type="button"
+        className="pf-sound"
+        onClick={onSound}
+        aria-pressed={sound}
+        aria-label={`${sound ? t.soundOff : t.sound}: ${title}`}
+      >
+        <SoundIcon on={sound} />
+        <span>{sound ? t.soundOff : t.sound}</span>
+      </button>
+    </div>
   );
 }
 
 /* ---------- okno z filmem / postem ---------- */
 
-type Open = { kind: "reel"; reel: Reel } | { kind: "post"; post: Post } | null;
+type Open = { kind: "reel"; reel: Reel } | { kind: "post"; post: Post; card?: number } | null;
 
 function Lightbox({ open, t, onClose }: { open: Open; t: PfCopy; onClose: () => void }) {
   const dlg = useRef<HTMLDialogElement>(null);
@@ -165,6 +202,8 @@ function Lightbox({ open, t, onClose }: { open: Open; t: PfCopy; onClose: () => 
               playsInline
               className="pf-dialog-media"
             />
+          ) : open.post.cards ? (
+            <CardStrip post={open.post} t={t} start={open.card ?? 0} large />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -177,20 +216,7 @@ function Lightbox({ open, t, onClose }: { open: Open; t: PfCopy; onClose: () => 
           )}
           <div className="pf-dialog-foot">
             <p>{open.kind === "reel" ? open.reel.title[t.lang] : open.post.caption[t.lang]}</p>
-            {open.kind === "post" && open.post.kind === "carousel" ? (
-              <a className="pf-link" href={open.post.href} target="_blank" rel="noopener noreferrer">
-                {t.carouselMore} ↗
-              </a>
-            ) : (
-              <a
-                className="pf-link"
-                href={open.kind === "reel" ? open.reel.href : open.post.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.openOn(open.kind === "reel" ? open.reel.platform : "Instagram")} ↗
-              </a>
-            )}
+            <DialogLink open={open} t={t} />
           </div>
           <button type="button" className="pf-round pf-dialog-close" onClick={onClose} aria-label={t.close} autoFocus>
             <CloseIcon />
@@ -201,34 +227,138 @@ function Lightbox({ open, t, onClose }: { open: Open; t: PfCopy; onClose: () => 
   );
 }
 
+/** Link do publikacji — tylko gdy praca ma adres w sieci. */
+function DialogLink({ open, t }: { open: NonNullable<Open>; t: PfCopy }) {
+  const href = open.kind === "reel" ? open.reel.href : open.post.href;
+  if (!href) return null;
+  const label =
+    open.kind === "post" && open.post.kind === "carousel"
+      ? t.carouselMore
+      : t.openOn((open.kind === "reel" && open.reel.platform) || "Instagram");
+  return (
+    <a className="pf-link" href={href} target="_blank" rel="noopener noreferrer">
+      {label} ↗
+    </a>
+  );
+}
+
+/* ---------- karuzela przewijana na stronie ---------- */
+
+function CardStrip({
+  post,
+  t,
+  start = 0,
+  large = false,
+  onOpen,
+}: {
+  post: Post;
+  t: PfCopy;
+  start?: number;
+  large?: boolean;
+  onOpen?: (card: number) => void;
+}) {
+  const strip = useRef<HTMLDivElement>(null);
+  const cards = post.cards ?? [];
+
+  useEffect(() => {
+    if (start === 0) return;
+    // okno dostaje wymiary dopiero po showModal(), więc przewijamy w następnej klatce
+    const id = requestAnimationFrame(() => {
+      const el = strip.current;
+      const [first, card] = el ? [el.children[0] as HTMLElement, el.children[start] as HTMLElement] : [];
+      if (el && first && card) el.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [start]);
+
+  const step = (dir: 1 | -1) => {
+    const el = strip.current;
+    const [a, b] = el ? (Array.from(el.children) as HTMLElement[]) : [];
+    if (el && a && b) el.scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft), behavior: "smooth" });
+  };
+
+  return (
+    <div className={`pf-strip-wrap${large ? " is-large" : ""}`}>
+      <div
+        ref={strip}
+        className="pf-strip"
+        role="region"
+        aria-label={`${t.carousel}: ${post.caption[t.lang]}`}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          step(e.key === "ArrowRight" ? 1 : -1);
+        }}
+      >
+        {cards.map((c, i) => {
+          const base = `${P}/${post.id}-${i + 1}-${t.lang}`;
+          const img = (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={`${base}-1080.webp`}
+              srcSet={`${base}-540.webp 540w, ${base}-1080.webp 1080w`}
+              sizes={large ? "(max-width: 639px) 92vw, 640px" : "(max-width: 639px) 80vw, 400px"}
+              alt={c[t.lang]}
+              width={post.w}
+              height={post.h}
+              loading={large ? "eager" : "lazy"}
+              decoding="async"
+            />
+          );
+          return onOpen ? (
+            <button key={i} type="button" className="pf-card" onClick={() => onOpen(i)} title={t.enlarge}>
+              {img}
+            </button>
+          ) : (
+            <div key={i} className="pf-card">
+              {img}
+            </div>
+          );
+        })}
+      </div>
+      <div className="pf-strip-nav">
+        <button type="button" className="pf-round" onClick={() => step(-1)} aria-label={t.prevCard}>
+          <Arrow dir="left" />
+        </button>
+        <button type="button" className="pf-round" onClick={() => step(1)} aria-label={t.nextCard}>
+          <Arrow dir="right" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- posty: siatka jak feed ---------- */
 
 function PostGrid({ t, onOpen }: { t: PfCopy; onOpen: (p: Post) => void }) {
   return (
     <ul className="pf-posts">
-      {posts.map((p) => (
-        <li key={p.id}>
-          <button type="button" className="pf-post" onClick={() => onOpen(p)} aria-label={t.openPost(p.caption[t.lang])}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${P}/${p.id}-540.webp`}
-              srcSet={`${P}/${p.id}-540.webp 540w, ${P}/${p.id}-1080.webp 1080w`}
-              sizes="(max-width: 639px) 50vw, 32vw"
-              alt={p.alt[t.lang]}
-              width={p.w}
-              height={p.h}
-              loading="lazy"
-              decoding="async"
-              style={p.focus ? { objectPosition: p.focus } : undefined}
-            />
-            {p.kind === "carousel" ? (
-              <span className="pf-badge">
-                <CarouselIcon /> {t.carousel}
-              </span>
-            ) : null}
-          </button>
-        </li>
-      ))}
+      {posts
+        .filter((p) => !p.cards)
+        .map((p) => (
+          <li key={p.id} className={p.w === p.h ? "is-square" : undefined}>
+            <button type="button" className="pf-post" onClick={() => onOpen(p)} aria-label={t.openPost(p.caption[t.lang])}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${P}/${p.id}-540.webp`}
+                srcSet={`${P}/${p.id}-540.webp 540w, ${P}/${p.id}-1080.webp 1080w`}
+                sizes={p.w === p.h ? "(max-width: 639px) 92vw, 46vw" : "(max-width: 639px) 46vw, 31vw"}
+                alt={p.alt[t.lang]}
+                width={p.w}
+                height={p.h}
+                loading="lazy"
+                decoding="async"
+                style={p.focus ? { objectPosition: p.focus } : undefined}
+              />
+              {p.kind === "carousel" ? (
+                <span className="pf-badge">
+                  <CarouselIcon /> {t.carousel}
+                </span>
+              ) : null}
+            </button>
+          </li>
+        ))}
     </ul>
   );
 }
@@ -242,7 +372,7 @@ function PlayCursor({ label }: { label: string }) {
     const c = el.current;
     if (!c) return;
     const move = (e: PointerEvent) => {
-      const over = (e.target as HTMLElement | null)?.closest?.(".pf-reel");
+      const over = (e.target as HTMLElement | null)?.closest?.(".pf-reel-open");
       c.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       c.classList.toggle("is-on", Boolean(over));
     };
@@ -286,8 +416,12 @@ export function PortfolioView({ lang }: { lang: PfLang }) {
       </a>
 
       <header className="pf-top">
-        <a href={t.lang === "pl" ? "/" : "/en/"} className="pf-mark" aria-label={`${t.name} — ${t.home}`}>
-          MVS
+        <a href={t.lang === "pl" ? "/" : "/en/"} className="pf-back">
+          <Arrow dir="left" />
+          <span>
+            <b>{t.name}</b>
+            <small>{t.home}</small>
+          </span>
         </a>
         <nav className="pf-top-nav" aria-label="Portfolio">
           <a href={t.switchHref} className="pf-chip" hrefLang={t.lang === "pl" ? "en" : "pl"} aria-label={t.switchAria}>
@@ -303,7 +437,6 @@ export function PortfolioView({ lang }: { lang: PfLang }) {
         {/* pierwszy ekran: tytuł, kompetencje i rolki od razu */}
         <section className="pf-hero" aria-labelledby="pf-h1">
           <div className="pf-hero-text">
-            <p className="pf-name">{t.name}</p>
             <h1 id="pf-h1" className="pf-h1">
               <span className="pf-line">
                 <span>{t.titleA}</span>
@@ -314,17 +447,14 @@ export function PortfolioView({ lang }: { lang: PfLang }) {
             </h1>
             <p className="pf-lead">{t.lead}</p>
           </div>
-          <ReelRail t={t} onOpen={(reel) => setOpen({ kind: "reel", reel })} />
+          <ReelRail t={t} paused={open !== null} onOpen={(reel) => setOpen({ kind: "reel", reel })} />
           <p className="sr-only">{t.skills.join(", ")}</p>
           <div className="pf-marquee" aria-hidden="true">
             <div className="pf-marquee-track">
               {[0, 1].map((k) => (
                 <span key={k} className="pf-marquee-set">
                   {t.skills.map((s) => (
-                    <span key={s}>
-                      {s}
-                      <i>✦</i>
-                    </span>
+                    <span key={s}>{s}</span>
                   ))}
                 </span>
               ))}
@@ -363,6 +493,11 @@ export function PortfolioView({ lang }: { lang: PfLang }) {
             </h2>
             <p className="pf-sub">{t.postsLead}</p>
           </div>
+          {posts
+            .filter((p) => p.cards)
+            .map((post) => (
+              <CardStrip key={post.id} post={post} t={t} onOpen={(card) => setOpen({ kind: "post", post, card })} />
+            ))}
           <PostGrid t={t} onOpen={(post) => setOpen({ kind: "post", post })} />
         </section>
 
@@ -452,6 +587,19 @@ function PlayIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 4.5v15l13-7.5z" fill="currentColor" />
+    </svg>
+  );
+}
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" />
+      <path
+        d={on ? "M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11" : "M16 9.5l5 5M21 9.5l-5 5"}
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

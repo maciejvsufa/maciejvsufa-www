@@ -13,8 +13,8 @@ export type Reel = {
   id: string;
   title: { pl: string; en: string };
   /** pliki w public/portfolio/reels: <id>.mp4 (pełna, z dźwiękiem), <id>-podglad.mp4 (8 s bez dźwięku), <id>.webp */
-  href: string;
-  platform: string;
+  href?: string;
+  platform?: string;
 };
 
 export type Post = {
@@ -24,22 +24,35 @@ export type Post = {
   alt: { pl: string; en: string };
   caption: { pl: string; en: string };
   kind: "photo" | "carousel";
-  href: string;
+  /** bez adresu, gdy praca jest tylko w portfolio */
+  href?: string;
+  /** karty karuzeli przewijane na stronie: posty/<id>-<nr>-<pl|en>-<540|1080>.webp */
+  cards?: { pl: string; en: string }[];
   /** kadr kafelka 4:5 (pełne zdjęcie w powiększeniu) */
   focus?: string;
 };
 
 export const reels: Reel[] = [
   {
+    id: "pokaz",
+    title: { pl: "Jedno nagranie, 30 sekund", en: "One take, 30 seconds" },
+  },
+  {
+    id: "magia",
+    title: { pl: "Magia to nowa fizyka", en: "Magic is the new physics" },
+    href: "https://www.youtube.com/watch?v=kIRgHneKdo4",
+    platform: "YouTube",
+  },
+  {
     id: "sukces",
-    title: { pl: "Tak wygląda sukces w social mediach", en: "What success looks like on social media" },
-    href: "https://www.instagram.com/reel/Dgk4wNbhofO/",
+    title: { pl: "Tak wygląda sukces", en: "What success looks like" },
+    href: "https://www.instagram.com/reel/DgiT1suRpn0/",
     platform: "Instagram",
   },
   {
     id: "dobrze",
     title: { pl: "Mówisz, że jest dobrze", en: "You say you're fine" },
-    href: "https://www.instagram.com/reel/Dgfu8QFhcKt/",
+    href: "https://www.instagram.com/reel/DgdJwlZIQ1K/",
     platform: "Instagram",
   },
   {
@@ -48,21 +61,28 @@ export const reels: Reel[] = [
     href: "https://www.instagram.com/reel/Df647DdkhXj/",
     platform: "Instagram",
   },
-  {
-    id: "ojcze-nasz",
-    title: { pl: "Papież poprawił „Ojcze nasz”", en: "The Pope corrected the Lord's Prayer" },
-    href: reelLinks.recordYt,
-    platform: "YouTube",
-  },
-  {
-    id: "finowie",
-    title: { pl: "Finowie zaczynają później", en: "The Finns start later" },
-    href: "https://www.instagram.com/reel/Df7z3Jrkojn/",
-    platform: "Instagram",
-  },
 ];
 
 export const posts: Post[] = [
+  {
+    id: "rolka",
+    w: 1080,
+    h: 1350,
+    alt: {
+      pl: "Okładka karuzeli „Jak powstaje rolka” z trzema kadrami z nagrania",
+      en: "Cover of the carousel “How a reel gets made” with three frames from the shoot",
+    },
+    caption: { pl: "Jak powstaje rolka", en: "How a reel gets made" },
+    kind: "carousel",
+    cards: [
+      { pl: "Okładka: Jak powstaje rolka. Od jednego pytania do 897 472 wyświetleń.", en: "Cover: How a reel gets made. From one question to 897,472 views." },
+      { pl: "1. Pomysł: zdanie, które wszyscy znają na pamięć, a mało kto o nim myśli.", en: "1. Idea: a line everyone knows by heart and hardly anyone thinks about." },
+      { pl: "2. Scenariusz: hak, napięcie i pytanie do widza, z czasem w filmie.", en: "2. Script: hook, tension and a question to the viewer, with timings." },
+      { pl: "3. Nagranie: twarz blisko, miękkie światło, spokojny głos. 72 sekundy materiału.", en: "3. Shoot: face close up, soft light, a calm voice. 72 seconds of footage." },
+      { pl: "4. Montaż: z 72 sekund zostaje 40, wyciętych 25 pauz.", en: "4. Edit: 72 seconds become 40, with 25 pauses cut." },
+      { pl: "5. Wynik: Facebook 427 936, YouTube 348 900, TikTok 102 258, Instagram 18 378.", en: "5. Result: Facebook 427,936, YouTube 348,900, TikTok 102,258, Instagram 18,378." },
+    ],
+  },
   {
     id: "idz-swoja-droga",
     w: 1080,
@@ -76,30 +96,6 @@ export const posts: Post[] = [
     href: "https://www.instagram.com/p/Df9H7WmiInE/",
   },
   {
-    id: "kompot",
-    w: 1080,
-    h: 1350,
-    alt: {
-      pl: "Dzbanek i szklanka kompotu z ziół z jabłkiem i cynamonem, napis „Zrób sobie kompot z ziół, nie herbatę z torebki”",
-      en: "A jug and a glass of herbal compote with apple and cinnamon, with the line “Make yourself a herbal compote, not a tea bag”",
-    },
-    caption: { pl: "Kompot z ziół — karuzela z przepisem", en: "Herbal compote — recipe carousel" },
-    kind: "carousel",
-    href: "https://www.instagram.com/p/DfzQiKcCJIS/",
-  },
-  {
-    id: "portret-led",
-    w: 1080,
-    h: 1080,
-    alt: {
-      pl: "Uśmiechnięty Maciej między dwiema lampami LED w różowo-fioletowym świetle",
-      en: "Smiling Maciej between two LED tube lights in pink and violet light",
-    },
-    caption: { pl: "Portret w świetle LED", en: "Portrait in LED light" },
-    kind: "photo",
-    href: "https://www.instagram.com/p/DaLlQ93Dsp6/",
-  },
-  {
     id: "zycie-rozbieg",
     w: 1080,
     h: 1440,
@@ -109,6 +105,7 @@ export const posts: Post[] = [
     },
     caption: { pl: "Życie. Biorę rozbieg.", en: "Life. Taking a run-up." },
     kind: "photo",
+    focus: "center bottom",
     href: "https://www.instagram.com/p/DfAg0yyCv3N/",
   },
   {
@@ -122,6 +119,18 @@ export const posts: Post[] = [
     caption: { pl: "Wieczorne wróżby — karuzela", en: "Evening fortune-telling — carousel" },
     kind: "carousel",
     href: "https://www.instagram.com/p/DgU7esYkSsB/",
+  },
+  {
+    id: "portret-led",
+    w: 1080,
+    h: 1080,
+    alt: {
+      pl: "Uśmiechnięty Maciej między dwiema lampami LED w różowo-fioletowym świetle",
+      en: "Smiling Maciej between two LED tube lights in pink and violet light",
+    },
+    caption: { pl: "Portret w świetle LED", en: "Portrait in LED light" },
+    kind: "photo",
+    href: "https://www.instagram.com/p/DaLlQ93Dsp6/",
   },
   {
     id: "cisza-chaos",
@@ -139,10 +148,10 @@ export const posts: Post[] = [
 ];
 
 export const recordLinks = [
-  { href: reelLinks.recordFb, label: { pl: "Facebook · 364 023", en: "Facebook · 364,023" } },
-  { href: reelLinks.recordYt, label: { pl: "YouTube · 330 754", en: "YouTube · 330,754" } },
-  { href: reelLinks.recordTt, label: { pl: "TikTok · 76 997", en: "TikTok · 76,997" } },
-  { href: reelLinks.recordIg, label: { pl: "Instagram · 17 853", en: "Instagram · 17,853" } },
+  { href: reelLinks.recordFb, label: { pl: "Facebook · 427 936", en: "Facebook · 427,936" } },
+  { href: reelLinks.recordYt, label: { pl: "YouTube · 348 900", en: "YouTube · 348,900" } },
+  { href: reelLinks.recordTt, label: { pl: "TikTok · 102 258", en: "TikTok · 102,258" } },
+  { href: reelLinks.recordIg, label: { pl: "Instagram · 18 378", en: "Instagram · 18,378" } },
 ];
 
 export const channels = [
@@ -166,12 +175,17 @@ export const pfCopy = {
     titleA: "Social media",
     titleB: "od strategii po wyniki.",
     lead: "Planuję, nagrywam, fotografuję, projektuję grafiki i piszę teksty. Publikuję według kalendarza, prowadzę społeczność i analizuję wyniki.",
-    skills: ["Strategia", "Wideo", "Fotografia", "Grafika", "Copywriting", "Społeczność", "Analityka"],
+    skills: ["Strategia treści", "Scenariusze", "Rolki i Shorts", "Zdjęcia", "Montaż", "Karuzele i grafika", "Teksty", "Prowadzenie społeczności", "Analiza wyników"],
     reelsLabel: "Rolki",
     prev: "Poprzednia rolka",
     next: "Następna rolka",
     play: "Odtwórz",
     playAria: (t: string) => `Odtwórz rolkę z dźwiękiem: ${t}`,
+    sound: "Włącz dźwięk",
+    soundOff: "Wycisz",
+    enlarge: "Powiększ",
+    prevCard: "Poprzednia karta",
+    nextCard: "Następna karta",
     close: "Zamknij",
     openOn: (p: string) => `Zobacz na ${p === "YouTube" ? "YouTubie" : p === "Instagram" ? "Instagramie" : p}`,
     prodTitle: "Produkcja w jednych rękach",
@@ -190,19 +204,19 @@ export const pfCopy = {
     resultsTitle: "Wyniki",
     results: [
       {
-        big: "789 627",
-        text: "wyświetleń jednej rolki z 18.11.2026 na czterech platformach: Facebook 364 023, YouTube 330 754, TikTok 76 997, Instagram 17 853.",
+        big: "897 472",
+        text: "wyświetlenia jednej rolki z 18.11.2026 na czterech platformach: Facebook 427 936, YouTube 348 900, TikTok 102 258, Instagram 18 378.",
       },
       {
-        big: "1 805",
-        text: "udostępnień i 970 komentarzy pod tą samą rolką na Instagramie, TikToku i YouTube. Facebook w tej mierze ma 4 618 polubień; komentarzy z Facebooka ta liczba nie obejmuje.",
+        big: "1 999",
+        text: "udostępnień i 1 085 komentarzy pod tą samą rolką na Instagramie, TikToku i YouTube. Facebook w tej mierze ma 5 284 polubienia; komentarzy z Facebooka ta liczba nie obejmuje.",
       },
       {
-        big: "+680",
-        text: "obserwujących na Facebooku w 14 dni, 12–25.11.2026: z 4 489 do 5 169 (ok. +15%).",
+        big: "+1 205",
+        text: "obserwujących na Facebooku od 12.11 do 30.12.2026: z 4 489 do 5 694 (ok. +27%).",
       },
     ],
-    resultsSource: "Źródło: Metricool, stan na 9.12.2026.",
+    resultsSource: "Źródło: Metricool, stan na 31.12.2026.",
     resultsReel: "Rolka z 18.11.2026:",
     finaleTitle: "Porozmawiajmy.",
     finaleLead: "Szukam roli social media / content creatora — etat albo B2B, zdalnie w Polsce i UE.",
@@ -227,12 +241,17 @@ export const pfCopy = {
     titleA: "Social media",
     titleB: "from strategy to results.",
     lead: "I plan, film, photograph, design graphics and write copy. I publish on a content calendar, manage the community and analyse results.",
-    skills: ["Strategy", "Video", "Photography", "Graphics", "Copywriting", "Community", "Analytics"],
+    skills: ["Content strategy", "Scripts", "Reels and Shorts", "Photography", "Editing", "Carousels and graphics", "Copywriting", "Community management", "Performance analysis"],
     reelsLabel: "Reels",
     prev: "Previous reel",
     next: "Next reel",
     play: "Play",
     playAria: (t: string) => `Play the reel with sound: ${t}`,
+    sound: "Sound on",
+    soundOff: "Mute",
+    enlarge: "Enlarge",
+    prevCard: "Previous card",
+    nextCard: "Next card",
     close: "Close",
     openOn: (p: string) => `Watch on ${p}`,
     prodTitle: "One person, the whole way through",
@@ -251,19 +270,19 @@ export const pfCopy = {
     resultsTitle: "Results",
     results: [
       {
-        big: "789,627",
-        text: "views of one reel of 18.11.2026 on four platforms: Facebook 364,023, YouTube 330,754, TikTok 76,997, Instagram 17,853.",
+        big: "897,472",
+        text: "views of one reel of 18.11.2026 on four platforms: Facebook 427,936, YouTube 348,900, TikTok 102,258, Instagram 18,378.",
       },
       {
-        big: "1,805",
-        text: "shares and 970 comments on that same reel on Instagram, TikTok and YouTube. Facebook has 4,618 likes in this measure; this number does not include Facebook comments.",
+        big: "1,999",
+        text: "shares and 1,085 comments on that same reel on Instagram, TikTok and YouTube. Facebook has 5,284 likes in this measure; this number does not include Facebook comments.",
       },
       {
-        big: "+680",
-        text: "Facebook followers in 14 days, 12–25.11.2026: from 4,489 to 5,169 (about +15%).",
+        big: "+1,205",
+        text: "Facebook followers from 12.11 to 30.12.2026: from 4,489 to 5,694 (about +27%).",
       },
     ],
-    resultsSource: "Source: Metricool, as of 9.12.2026.",
+    resultsSource: "Source: Metricool, as of 31.12.2026.",
     resultsReel: "Reel of 18.11.2026:",
     finaleTitle: "Let's talk.",
     finaleLead: "I'm looking for a social media / content creator role — full-time or B2B, remote in Poland and the EU.",

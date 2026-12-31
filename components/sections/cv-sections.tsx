@@ -36,8 +36,8 @@ function ZakresFoot({ t }: { t: SiteContent }) {
 /** Tablica „Co robię”: trzy okładki rolek, nie lista kroków. */
 export function Zakres({ t }: { t: SiteContent }) {
   const z = t.coRobie;
-  const Board = () => (
-    <div className="zakres">
+  const board = (key: string) => (
+    <div key={key} className="zakres">
       <ReelRow reels={z.reels} viewsWord={z.viewsWord} lang={t.lang} />
       <ZakresFoot t={t} />
     </div>
@@ -49,9 +49,9 @@ export function Zakres({ t }: { t: SiteContent }) {
       title={z.title}
       intro={z.intro}
       tone="sky"
-      items={[<Board key="wide" />]}
+      items={[board("wide")]}
       itemsWideOnly
-      phoneItems={[<Board key="phone" />]}
+      phoneItems={[board("phone")]}
     />
   );
 }
